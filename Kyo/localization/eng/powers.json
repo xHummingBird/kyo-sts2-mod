@@ -1,3 +1,5 @@
 {
-  
+  "KYO-POWER_GAUGE_POWER.title": "Power Gauge",
+  "KYO-POWER_GAUGE_POWER.description": "Your current [gold]Power[/gold] level, gained from [gold]Combo[/gold].",
+  "KYO-POWER_GAUGE_POWER.smartDescription": "Your current [gold]Power[/gold] level is [blue]{Amount}[/blue], gained from [gold]Combo[/gold]."
 }
