@@ -1,5 +1,6 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
+using Kyo.KyoCode.Cards.Basic;
 using Kyo.KyoCode.Extensions;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
@@ -20,16 +21,16 @@ public class Kyo : PlaceholderCharacterModel
     public override int StartingHp => 70;
     
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
