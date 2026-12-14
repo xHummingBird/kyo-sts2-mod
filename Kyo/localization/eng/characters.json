@@ -1,3 +1,16 @@
 {
-  
+  "KYO-KYO.title": "Kyo",
+  "KYO-KYO.titleObject": "Kyo",
+  "KYO-KYO.description": "Build [gold]Combo[/gold] with attacks and spend it to raise your [gold]Power[/gold] level.",
+  "KYO-KYO.pronounObject": "them",
+  "KYO-KYO.possessiveAdjective": "their",
+  "KYO-KYO.pronounPossessive": "theirs",
+  "KYO-KYO.pronounSubject": "they",
+  "KYO-KYO.goldMonologue": "Let's see what I can do.",
+  "KYO-KYO.eventDeathPrevention": "Not yet...",
+  "KYO-KYO.aromaPrinciple": "Focus",
+  "KYO-KYO.cardsModifierTitle": "Combo",
+  "KYO-KYO.cardsModifierDescription": "Cards gain [gold]Combo[/gold] this turn.",
+  "KYO-KYO.banter.alive.endTurnPing": "Keep it going!",
+  "KYO-KYO.banter.dead.endTurnPing": "Not done..."
 }

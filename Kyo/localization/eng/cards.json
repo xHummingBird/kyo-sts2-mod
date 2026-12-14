@@ -1,3 +1,7 @@
 {
-  
+  "KYO-STRIKE_KYO.title": "Strike",
+  "KYO-STRIKE_KYO.description": "Deal {Damage:diff()} damage.",
+
+  "KYO-DEFEND_KYO.title": "Defend",
+  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]."
 }
