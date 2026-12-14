@@ -2,6 +2,7 @@
 using BaseLib.Utils.NodeFactories;
 using Kyo.KyoCode.Extensions;
 using Godot;
+using Kyo.KyoCode.Cards.Basic;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
@@ -12,39 +13,38 @@ namespace Kyo.KyoCode.Character;
 public class Kyo : PlaceholderCharacterModel
 {
     public const string CharacterId = "Kyo";
-
+    
     public static readonly Color Color = new("ffffff");
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
     public override int StartingHp => 70;
-
-    public override IEnumerable<CardModel> StartingDeck =>
-    [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
+    
+    public override IEnumerable<CardModel> StartingDeck => [
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>(),
+        ModelDb.Card<DefendKyo>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
         ModelDb.Relic<BurningBlood>()
     ];
-
+    
     public override CardPoolModel CardPool => ModelDb.CardPool<KyoCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<KyoRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<KyoPotionPool>();
-
+    
     /*  PlaceholderCharacterModel will utilize placeholder basegame assets for most of your character assets until you
-        override all the other methods that define those assets.
-        These are just some of the simplest assets, given some placeholders to differentiate your character with.
+        override all the other methods that define those assets. 
+        These are just some of the simplest assets, given some placeholders to differentiate your character with. 
         You don't have to, but you're suggested to rename these images. */
     public override Control CustomIcon
     {
@@ -55,7 +55,6 @@ public class Kyo : PlaceholderCharacterModel
             return icon;
         }
     }
-
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
