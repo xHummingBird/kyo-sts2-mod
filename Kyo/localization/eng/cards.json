@@ -6,5 +6,11 @@
   "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold].",
 
   "KYO-INVULNERABILITY_STARTUP.title": "Invulnerability Startup",
-  "KYO-INVULNERABILITY_STARTUP.description": "This turn, gain {BlockPerAttack} [gold]Block[/gold] for every Attack card played."
+  "KYO-INVULNERABILITY_STARTUP.description": "This turn, gain {BlockPerAttack} [gold]Block[/gold] for every Attack card played.",
+
+  "KYO-BLOCK_KYO.title": "Block",
+  "KYO-BLOCK_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]. Consume 1 power. If you do, gain {BonusBlock} additional [gold]Block[/gold].",
+
+  "KYO-AUTO_GUARD.title": "Auto Guard",
+  "KYO-AUTO_GUARD.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} {Cards:plural:card|cards}."
 }
