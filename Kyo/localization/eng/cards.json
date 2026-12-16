@@ -3,5 +3,8 @@
   "KYO-STRIKE_KYO.description": "Deal {Damage:diff()} damage.",
 
   "KYO-DEFEND_KYO.title": "Defend",
-  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]."
+  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "KYO-INVULNERABILITY_STARTUP.title": "Invulnerability Startup",
+  "KYO-INVULNERABILITY_STARTUP.description": "This turn, gain {BlockPerAttack} [gold]Block[/gold] for every Attack card played."
 }
