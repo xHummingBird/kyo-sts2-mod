@@ -5,5 +5,9 @@
 
   "KYO-COUNTER_POWER.title": "Counter",
   "KYO-COUNTER_POWER.description": "Blocked damage is reflected to the attacker this turn.",
-  "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn."
+  "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn.",
+
+  "KYO-PROJECTILE_REFLECT_POWER.title": "Projectile Reflect",
+  "KYO-PROJECTILE_REFLECT_POWER.description": "Gain [blue]{Amount}[/blue] [gold]Thorns[/gold] this turn.",
+  "KYO-PROJECTILE_REFLECT_POWER.smartDescription": "Gain [blue]{Amount}[/blue] [gold]Thorns[/gold] this turn."
 }
