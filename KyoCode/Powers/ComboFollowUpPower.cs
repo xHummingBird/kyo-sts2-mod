@@ -1,11 +1,28 @@
+using BaseLib.Hooks;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models.Powers;
+using Kyo.KyoCode.Mechanics;
 
 namespace Kyo.KyoCode.Powers;
 
-public class ComboFollowUpPower : KyoPower
+public class ComboFollowUpPower : KyoPower, IModifyResourceCostInCombat<PowerGauge>
 {
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Single;
+
+    public decimal ModifyResourceCostInCombat(
+        CardModel card,
+        PowerGauge resource,
+        decimal originalCost)
+    {
+        if (card.Owner?.Creature != Owner)
+            return originalCost;
+
+        if (card is not IFinisher)
+            return originalCost;
+
+        return Math.Max(0m, originalCost - 1m);
+    }
 }

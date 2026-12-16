@@ -1,32 +1,41 @@
-using System.Linq;
+using System;
+using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Players;
-using Kyo.KyoCode.Relics;
 
 namespace Kyo.KyoCode.Mechanics;
 
 public static class PowerGaugeManager
 {
-    private static KyoRelicBase? FindKyoRelic(Player player)
+    public const int MaxPowerGauge = 10;
+
+    public static int GetPowerGauge(Player player)
     {
-        return player.Relics
-            .OfType<KyoRelicBase>()
-            .FirstOrDefault();
+        if (player.PlayerCombatState == null)
+            return 0;
+
+        return CustomResources<PowerGauge>
+            .Get(player.PlayerCombatState)
+            .Amount;
     }
 
-    public static int GetPower(Player player)
+    public static void GainPowerGauge(Player player, int amount)
     {
-        return FindKyoRelic(player)?.PowerLevel ?? 0;
+        if (amount <= 0 || player.PlayerCombatState == null)
+            return;
+
+        var resource = CustomResources<PowerGauge>
+            .Get(player.PlayerCombatState);
+
+        int gain = Math.Min(
+            amount,
+            MaxPowerGauge - resource.Amount);
+
+        if (gain > 0)
+            resource.ModifyAmount(gain);
     }
 
-    public static bool IsFull(Player player)
+    public static bool HasPowerGauge(Player player, int amount)
     {
-        KyoRelicBase? relic = FindKyoRelic(player);
-
-        return relic != null && relic.PowerLevel >= relic.MaxPowerLevel;
-    }
-
-    public static void Reset(Player player)
-    {
-        FindKyoRelic(player)?.SetCombo(0);
+        return GetPowerGauge(player) >= amount;
     }
 }

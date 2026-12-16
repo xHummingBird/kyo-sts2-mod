@@ -1,28 +1,24 @@
+using System;
 using BaseLib.Abstracts;
 
 namespace Kyo.KyoCode.Mechanics;
 
-/// <summary>
-/// Kyo's Power Gauge resource type.
-/// Maximum intended gauge: 10. Starting gauge: 0 (the starter relic grants 1).
-/// Every 10 Combo accumulated awards 1 gauge through KyoRelicBase.
-///
-/// This is the BaseLib resource declaration only. Resource registration,
-/// amount management, spending, and display must be connected to the
-/// installed BaseLib version's CustomResource API.
-/// </summary>
-public class PowerGauge : CustomResource
+public class PowerGauge() : BasicCustomResource("KYO_POWER_GAUGE")
 {
     public const int Maximum = 10;
-    public const int InitialAmount = 0;
 
-    public static int ClampAmount(int amount)
+    public override int Amount
     {
-        return Math.Clamp(amount, 0, Maximum);
+        get => base.Amount;
+        set => base.Amount = Math.Clamp(value, 0, Maximum);
     }
 
-    public static int EffectiveCost(int baseCost, bool validSequence)
-    {
-        return Math.Max(0, baseCost - (validSequence ? 1 : 0));
-    }
+    public override string IconPath =>
+        "res://Kyo/images/charui/power_gauge_text.png";
+
+    public override string TexturePath =>
+        "res://Kyo/images/charui/power_gauge.png";
+
+    public override bool ApplySharedModification => false;
+
 }

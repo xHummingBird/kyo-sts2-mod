@@ -26,6 +26,11 @@ public abstract class KyoRelicBase : KyoRelic
 
     protected virtual int ComboPerPowerGauge => 10;
 
+    public override bool ShowCounter =>
+    CombatManager.Instance.IsInProgress;
+
+    public override int DisplayAmount => StoredCombo;
+
     // =============================================================
     // COMBO STATISTICS
     // =============================================================
@@ -44,7 +49,7 @@ public abstract class KyoRelicBase : KyoRelic
 
     public override Task BeforeCombatStart()
     {
-        StoredCombo = 0;
+        SetCombo(0);
 
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
@@ -57,7 +62,7 @@ public abstract class KyoRelicBase : KyoRelic
 
     public override Task AfterCombatVictory(CombatRoom room)
     {
-        StoredCombo = 0;
+        SetCombo(0);
 
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
@@ -179,6 +184,19 @@ public abstract class KyoRelicBase : KyoRelic
         {
             ComboPlayedThisTurn += successfulCombos;
             ComboPlayedThisCombat += successfulCombos;
+
+            int leadGuitarist =
+                creature.GetPowerAmount<LeadGuitaristPower>();
+
+            if (leadGuitarist > 0)
+            {
+                await PowerCmd.Apply<StrengthPower>(
+                    choiceContext,
+                    creature,
+                    leadGuitarist * successfulCombos,
+                    creature,
+                    null);
+            }
         }
 
         // =========================================================
@@ -317,6 +335,8 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (powerGained > 0)
             GainPowerGauge(powerGained);
+
+        InvokeDisplayAmountChanged();
     }
 
     protected virtual void GainPowerGauge(int amount)
@@ -327,6 +347,7 @@ public abstract class KyoRelicBase : KyoRelic
     public void SetCombo(int amount)
     {
         StoredCombo = Math.Clamp(amount, 0, MaxCombo);
+        InvokeDisplayAmountChanged();
     }
 
     public bool HasCombo(int amount)

@@ -1,5 +1,29 @@
 {
-  "KYO-POWER_GAUGE_POWER.title": "Power Gauge",
-  "KYO-POWER_GAUGE_POWER.description": "Your current [gold]Power[/gold] level, gained from [gold]Combo[/gold].",
-  "KYO-POWER_GAUGE_POWER.smartDescription": "Your current [gold]Power[/gold] level is [blue]{Amount}[/blue], gained from [gold]Combo[/gold]."
+  "KYO-COMBO_STARTER_POWER.title": "Combo Starter",
+  "KYO-COMBO_STARTER_POWER.description": "Playing a [gold]Starter[/gold] Attack prepares a [gold]Combo[/gold]. Playing a [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement. Playing a [gold]Finisher[/gold] reduces its [red]Power Gauge[/red] cost by 1.",
+  "KYO-COMBO_STARTER_POWER.smartDescription": "Your next [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement, or your next [gold]Finisher[/gold] costs 1 less [red]Power Gauge[/red].",
+
+  "KYO-COMBO_FOLLOW_UP_POWER.title": "Combo Follow-Up",
+  "KYO-COMBO_FOLLOW_UP_POWER.description": "Playing a [gold]Follow-Up[/gold] Attack prepares a [gold]Finisher[/gold]. Playing a [gold]Finisher[/gold] reduces its [red]Power Gauge[/red] cost by 1.",
+  "KYO-COMBO_FOLLOW_UP_POWER.smartDescription": "Your next [gold]Finisher[/gold] costs 1 less [red]Power Gauge[/red].",
+
+  "KYO-COMBO_EXTENSION_POWER.title": "Combo Extension",
+  "KYO-COMBO_EXTENSION_POWER.description": "[gold]Combo Starter[/gold] and [gold]Combo Follow-Up[/gold] persist between turns. [gold]Finisher[/gold] Attacks played in a [gold]Combo[/gold] deal 25% more damage.",
+  "KYO-COMBO_EXTENSION_POWER.smartDescription": "[gold]Combo Starter[/gold] and [gold]Combo Follow-Up[/gold] persist between turns. [gold]Finisher[/gold] Attacks played in a [gold]Combo[/gold] deal {Amount}% more damage.",
+
+  "KYO-KING_OF_FIGHTERS_POWER.title": "King of Fighters",
+  "KYO-KING_OF_FIGHTERS_POWER.description": "Whenever you play an Attack, gain 1 [red]Power Gauge[/red].",
+  "KYO-KING_OF_FIGHTERS_POWER.smartDescription": "Whenever you play an Attack, gain {Amount} [red]Power Gauge[/red].",
+
+  "KYO-LEAD_GUITARIST_POWER.title": "Lead Guitarist",
+  "KYO-LEAD_GUITARIST_POWER.description": "Whenever you perform a [gold]Combo[/gold], gain [gold]Strength[/gold].",
+  "KYO-LEAD_GUITARIST_POWER.smartDescription": "Whenever you perform a [gold]Combo[/gold], gain {Amount} [gold]Strength[/gold].",
+
+  "KYO-FIGHTING_SPIRIT_POWER.title": "Fighting Spirit",
+  "KYO-FIGHTING_SPIRIT_POWER.description": "At the start of your turn, gain [gold]Vigor[/gold].",
+  "KYO-FIGHTING_SPIRIT_POWER.smartDescription": "At the start of your turn, gain {Amount} [gold]Vigor[/gold].",
+
+  "KYO-KENPO_PROFICIENCY_POWER.title": "Kenpo Proficiency",
+  "KYO-KENPO_PROFICIENCY_POWER.description": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold].",
+  "KYO-KENPO_PROFICIENCY_POWER.smartDescription": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold]."
 }

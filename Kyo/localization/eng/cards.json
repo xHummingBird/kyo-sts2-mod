@@ -3,5 +3,20 @@
   "KYO-STRIKE_KYO.description": "Deal {Damage:diff()} damage.",
 
   "KYO-DEFEND_KYO.title": "Defend",
-  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]."
+  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "KYO-COMBO_EXTENSION.title": "Combo Extension",
+  "KYO-COMBO_EXTENSION.description": "[gold]Combo Starter[/gold] and [gold]Combo Follow-Up[/gold] persist between turns. \n[gold]Finisher[/gold] Attacks played in a [gold]Combo[/gold] deal 25% more damage.",
+
+  "KYO-KING_OF_FIGHTERS.title": "King of Fighters",
+  "KYO-KING_OF_FIGHTERS.description": "Whenever you play an Attack, gain 1 {resourceIcon}.",
+
+  "KYO-LEAD_GUITARIST.title": "Lead Guitarist",
+  "KYO-LEAD_GUITARIST.description": "Whenever you perform a [gold]Combo[/gold], gain {LeadGuitaristPower:diff()} [gold]Strength[/gold].",
+
+  "KYO-KENPO_PROFICIENCY.title": "Kenpo Proficiency",
+  "KYO-KENPO_PROFICIENCY.description": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold]. \nGain {StrengthPower:diff()} [gold]Strength[/gold] and {DexterityPower:diff()} [gold]Dexterity[/gold].",
+
+  "KYO-FLOW_STATE.title": "Flow State",
+  "KYO-FLOW_STATE.description": "Gain 2 [gold]Strength[/gold]. \nGain 1 additional [gold]Strength[/gold] for every 10 [gold]Combo Hits[/gold] you currently have."
 }
