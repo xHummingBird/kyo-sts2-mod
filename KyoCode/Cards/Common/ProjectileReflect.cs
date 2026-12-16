@@ -21,7 +21,7 @@ public class ProjectileReflect() : KyoCard(
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(7m, ValueProp.Move),
-        new PowerVar<ProjectileReflectPower>(3m)
+        new PowerVar<ThornsPower>(3m)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -32,16 +32,16 @@ public class ProjectileReflect() : KyoCard(
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardBlock(this, cardPlay);
-        await PowerCmd.Apply<ProjectileReflectPower>(
+        await PowerCmd.Apply<ThornsPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars["ProjectileReflectPower"].BaseValue,
+            DynamicVars["ThornsPower"].BaseValue,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ProjectileReflectPower"].UpgradeValueBy(1m);
+        DynamicVars["ThornsPower"].UpgradeValueBy(1m);
     }
 }

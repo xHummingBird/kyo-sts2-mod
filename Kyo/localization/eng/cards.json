@@ -18,7 +18,7 @@
   "KYO-COUNTER.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, blocked damage is reflected to the enemy.",
 
   "KYO-PROJECTILE_REFLECT.title": "Projectile Reflect",
-  "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ProjectileReflectPower:diff()} [gold]Thorns[/gold].",
+  "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ThornsPower:diff()} [gold]Thorns[/gold].",
 
   "KYO-HYPER_DRIVE.title": "HyperDrive",
   "KYO-HYPER_DRIVE.description": "Gain {Energy:diff()} [gold]Energy[/gold]. Gain {PowerGauge:diff()} [gold]Power gauge[/gold]. Exhaust."
