@@ -1,3 +1,10 @@
 {
-  
+  "KYO_COMBO_HITS.title": "Combo Hits",
+  "KYO_COMBO_HITS.description": "Gain 1 [gold]Combo Hit[/gold] for each Attack hit. Every 10 [gold]Combo Hits[/gold], gain 1 [red]Power Gauge[/red]. [gold]Combo Hits[/gold] persist throughout combat, up to 999.",
+
+  "KYO_POWER_GAUGE.title": "Power Gauge",
+  "KYO_POWER_GAUGE.description": "A resource used to play powerful Attacks. Gain 1 [red]Power Gauge[/red] for every 10 [gold]Combo Hits[/gold]. Maximum 10 [red]Power Gauge[/red].",
+
+  "KYO_COMBO.title": "Combo",
+  "KYO_COMBO.description": "Play a [gold]Follow-Up[/gold] or [gold]Finisher[/gold] while [gold]Combo Starter[/gold] is active, or play a [gold]Finisher[/gold] while [gold]Combo Follow-Up[/gold] is active, to perform a [gold]Combo[/gold]."
 }

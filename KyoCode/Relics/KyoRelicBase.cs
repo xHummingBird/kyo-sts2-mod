@@ -1,52 +1,126 @@
+using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Kyo.KyoCode.Relics;
 
 public abstract class KyoRelicBase : KyoRelic
 {
-    private bool _comboIncreasedThisTurn;
-
     [SavedProperty]
     public int StoredCombo { get; internal set; }
 
-    public virtual int MaxCombo => 100;
+    public virtual int MaxCombo => 999;
 
     protected virtual int StartingCombo => 0;
 
-    protected virtual int ComboPerPowerLevel => 5;
+    protected virtual int ComboPerPowerGauge => 10;
 
-    public int PowerLevel => Math.Clamp(StoredCombo / ComboPerPowerLevel, 0, MaxPowerLevel);
+    public override bool ShowCounter =>
+    CombatManager.Instance.IsInProgress;
 
-    public virtual int MaxPowerLevel => MaxCombo / ComboPerPowerLevel;
+    public override int DisplayAmount => StoredCombo;
+
+    // =============================================================
+    // COMBO STATISTICS
+    // =============================================================
+
+    public int ComboPlayedThisTurn { get; private set; }
+
+    public int ComboPlayedThisCombat { get; private set; }
+
+    public bool HasComboPlayedThisTurn => ComboPlayedThisTurn > 0;
+
+    public bool HasComboPlayedThisCombat => ComboPlayedThisCombat > 0;
+
+    // =============================================================
+    // COMBAT START / END
+    // =============================================================
 
     public override Task BeforeCombatStart()
     {
-        StoredCombo = 0;
-        _comboIncreasedThisTurn = false;
+        SetCombo(0);
+
+        ComboPlayedThisTurn = 0;
+        ComboPlayedThisCombat = 0;
 
         if (StartingCombo > 0)
-            GainCombo(StartingCombo, countsForTurnCheck: false);
+            GainCombo(StartingCombo);
 
         return Task.CompletedTask;
     }
 
     public override Task AfterCombatVictory(CombatRoom room)
     {
-        StoredCombo = 0;
-        _comboIncreasedThisTurn = false;
+        SetCombo(0);
+
+        ComboPlayedThisTurn = 0;
+        ComboPlayedThisCombat = 0;
 
         return Task.CompletedTask;
     }
+
+    // =============================================================
+    // TURN START
+    // =============================================================
+
+    public override Task AfterSideTurnStart(
+        CombatSide side,
+        IReadOnlyList<Creature> participants,
+        ICombatState combatState)
+    {
+        if (side != Owner.Creature.Side)
+            return Task.CompletedTask;
+
+        ComboPlayedThisTurn = 0;
+
+        return Task.CompletedTask;
+    }
+
+    // =============================================================
+    // TURN END
+    // =============================================================
+
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants)
+    {
+        if (side != Owner.Creature.Side)
+            return;
+
+        Creature creature = Owner.Creature;
+
+        if (creature.HasPower<ComboExtensionPower>())
+            return;
+
+        var starterPower =
+            creature.GetPower<ComboStarterPower>();
+
+        if (starterPower != null)
+            await PowerCmd.Remove(starterPower);
+
+        var followUpPower =
+            creature.GetPower<ComboFollowUpPower>();
+
+        if (followUpPower != null)
+            await PowerCmd.Remove(followUpPower);
+    }
+
+    // =============================================================
+    // CARD PLAYED
+    // =============================================================
 
     public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -57,36 +131,135 @@ public abstract class KyoRelicBase : KyoRelic
 
         CardModel card = cardPlay.Card;
 
-        if (card.Owner != base.Owner)
+        if (card.Owner != Owner)
             return;
+
+        if (card.Type != CardType.Attack)
+            return;
+
+        Creature creature = Owner.Creature;
+
+        // =========================================================
+        // COMBO GENERATION
+        // =========================================================
 
         int comboGain = GetComboGainFromCard(card);
 
         if (comboGain > 0)
-        {
             comboGain = ModifyComboGain(card, comboGain);
-        }
 
         if (comboGain > 0)
-        {
             GainCombo(comboGain);
+
+        // =========================================================
+        // EXISTING SEQUENCE POWERS
+        // =========================================================
+
+        var starterPower =
+            creature.GetPower<ComboStarterPower>();
+
+        var followUpPower =
+            creature.GetPower<ComboFollowUpPower>();
+
+        // =========================================================
+        // SUCCESSFUL COMBO SEQUENCES
+        // =========================================================
+
+        int successfulCombos = 0;
+
+        if (card is IFollowUp && starterPower != null)
+        {
+            successfulCombos++;
         }
 
-        await SyncPowerGauge(choiceContext);
-    }
+        if (card is IFinisher)
+        {
+            if (starterPower != null)
+                successfulCombos++;
 
-    public override async Task AfterSideTurnStart(
-        CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState)
-    {
-        if (side != base.Owner.Creature.Side)
+            if (followUpPower != null)
+                successfulCombos++;
+        }
+
+        if (successfulCombos > 0)
+        {
+            ComboPlayedThisTurn += successfulCombos;
+            ComboPlayedThisCombat += successfulCombos;
+
+            int leadGuitarist =
+                creature.GetPowerAmount<LeadGuitaristPower>();
+
+            if (leadGuitarist > 0)
+            {
+                await PowerCmd.Apply<StrengthPower>(
+                    choiceContext,
+                    creature,
+                    leadGuitarist * successfulCombos,
+                    creature,
+                    null);
+            }
+        }
+
+        // =========================================================
+        // STARTER
+        // =========================================================
+
+        if (card is IStarter)
+        {
+            if (followUpPower != null)
+                await PowerCmd.Remove(followUpPower);
+
+            if (starterPower == null)
+            {
+                await PowerCmd.Apply<ComboStarterPower>(
+                    choiceContext,
+                    creature,
+                    1,
+                    creature,
+                    card,
+                    true);
+            }
+
             return;
+        }
 
-        _comboIncreasedThisTurn = false;
+        // =========================================================
+        // FOLLOW-UP
+        // =========================================================
 
-        await SyncPowerGauge(null);
+        if (card is IFollowUp)
+        {
+            if (starterPower != null)
+                await PowerCmd.Remove(starterPower);
+
+            if (followUpPower == null)
+            {
+                await PowerCmd.Apply<ComboFollowUpPower>(
+                    choiceContext,
+                    creature,
+                    1,
+                    creature,
+                    card,
+                    true);
+            }
+
+            return;
+        }
+
+        // =========================================================
+        // FINISHER / OTHER ATTACKS
+        // =========================================================
+
+        if (starterPower != null)
+            await PowerCmd.Remove(starterPower);
+
+        if (followUpPower != null)
+            await PowerCmd.Remove(followUpPower);
     }
+
+    // =============================================================
+    // COMBO GENERATION HELPERS
+    // =============================================================
 
     private int GetComboGainFromCard(CardModel card)
     {
@@ -98,69 +271,78 @@ public abstract class KyoRelicBase : KyoRelic
         return Math.Max(1, hits);
     }
 
-    /*
-     * Lets future relics modify combo gain.
-     * Only called when the base combo gain is greater than 0, so Skills and Powers never gain combo here.
-     */
-    protected virtual int ModifyComboGain(CardModel card, int amount)
+    protected virtual int ModifyComboGain(
+        CardModel card,
+        int amount)
     {
         return amount;
     }
 
     private static int? TryGetHitCountFromCard(CardModel card)
     {
-        object? dynamicVars = GetPropertyValue(card, "DynamicVars");
+        object? dynamicVars =
+            GetPropertyValue(card, "DynamicVars");
 
         if (dynamicVars == null)
             return null;
 
-        object? hitCountVar = GetPropertyValue(dynamicVars, "HitCount");
+        object? hitCountVar =
+            GetPropertyValue(dynamicVars, "HitCount");
 
         if (hitCountVar == null)
             return null;
 
-        return GetPropertyValue(hitCountVar, "IntValue") is int value ? value : null;
+        return GetPropertyValue(hitCountVar, "IntValue")
+            is int value ? value : null;
     }
 
-    private static object? GetPropertyValue(object instance, string propertyName)
+    private static object? GetPropertyValue(
+        object instance,
+        string propertyName)
     {
         return instance.GetType()
-            .GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .GetProperty(
+                propertyName,
+                BindingFlags.Instance |
+                BindingFlags.Public |
+                BindingFlags.NonPublic)
             ?.GetValue(instance);
     }
 
-    private async Task SyncPowerGauge(PlayerChoiceContext? choiceContext)
-    {
-        Creature creature = base.Owner.Creature;
-
-        int currentPower = creature.GetPowerAmount<PowerGaugePower>();
-        int targetPower = PowerLevel;
-
-        if (targetPower > currentPower)
-        {
-            await PowerCmd.Apply<PowerGaugePower>(
-                choiceContext ?? new ThrowingPlayerChoiceContext(),
-                creature,
-                targetPower - currentPower,
-                creature,
-                null);
-        }
-    }
+    // =============================================================
+    // COMBO MANAGEMENT
+    // =============================================================
 
     public void GainCombo(int amount)
-    {
-        GainCombo(amount, countsForTurnCheck: true);
-    }
-
-    public void GainCombo(int amount, bool countsForTurnCheck)
     {
         if (amount <= 0)
             return;
 
-        StoredCombo = Math.Clamp(StoredCombo + amount, 0, MaxCombo);
+        int previousCombo = StoredCombo;
 
-        if (countsForTurnCheck)
-            _comboIncreasedThisTurn = true;
+        StoredCombo = Math.Clamp(
+            StoredCombo + amount,
+            0,
+            MaxCombo);
+
+        int previousThreshold =
+            previousCombo / ComboPerPowerGauge;
+
+        int currentThreshold =
+            StoredCombo / ComboPerPowerGauge;
+
+        int powerGained =
+            currentThreshold - previousThreshold;
+
+        if (powerGained > 0)
+            GainPowerGauge(powerGained);
+
+        InvokeDisplayAmountChanged();
+    }
+
+    protected virtual void GainPowerGauge(int amount)
+    {
+        PowerGaugeManager.GainPowerGauge(Owner, amount);
     }
 
     public void GainPowerLevel(int amount)
@@ -171,24 +353,11 @@ public abstract class KyoRelicBase : KyoRelic
     public void SetCombo(int amount)
     {
         StoredCombo = Math.Clamp(amount, 0, MaxCombo);
-    }
-
-    public int SpendAllCombo()
-    {
-        int spent = StoredCombo;
-
-        StoredCombo = 0;
-
-        return spent;
+        InvokeDisplayAmountChanged();
     }
 
     public bool HasCombo(int amount)
     {
         return StoredCombo >= amount;
-    }
-
-    public bool HasPowerLevel(int amount)
-    {
-        return PowerLevel >= amount;
     }
 }
