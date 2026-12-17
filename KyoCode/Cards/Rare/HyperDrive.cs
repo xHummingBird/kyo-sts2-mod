@@ -7,7 +7,7 @@ using Kyo.KyoCode.Powers;
 namespace Kyo.KyoCode.Cards.Rare;
 
 public class HyperDrive() : KyoCard(
-    0,
+    3,
     CardType.Skill,
     CardRarity.Rare,
     TargetType.Self
@@ -21,5 +21,9 @@ public class HyperDrive() : KyoCard(
             1m,
             Owner.Creature,
             this);
+    }
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
     }
 }
