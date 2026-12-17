@@ -29,5 +29,9 @@ public abstract class KyoCard(int cost, CardType type, CardRarity rarity, Target
         description.Add(
             "resourceIcon",
             "[img]res://Kyo/images/charui/power_gauge_text.png[/img]");
+        
+        description.Add(
+            "comboIcon",
+            "[img]res://Kyo/images/charui/combo_text.png[/img]");
     }
 }

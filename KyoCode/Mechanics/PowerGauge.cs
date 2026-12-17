@@ -17,8 +17,11 @@ public class PowerGauge() : BasicCustomResource("KYO_POWER_GAUGE")
         "res://Kyo/images/charui/power_gauge_text.png";
 
     public override string TexturePath =>
-        "res://Kyo/images/charui/power_gauge.png";
+        "res://Kyo/images/charui/power_gauge_ui.png";
 
     public override bool ApplySharedModification => false;
+    
+    public override bool ShouldShowDisplay() =>
+        Owner?.Character is Kyo.KyoCode.Character.Kyo;
 
 }

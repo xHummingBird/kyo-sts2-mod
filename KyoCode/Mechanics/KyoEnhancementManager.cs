@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
 using Kyo.KyoCode.Powers;
+using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Models;
 
 namespace Kyo.KyoCode.Mechanics;
@@ -23,5 +24,24 @@ public static class KyoEnhancementManager
             return true;
 
         return false;
+    }
+    
+    public static bool MeetsComboRequirement(
+        CardModel card,
+        int requiredCombo)
+    {
+        var creature = card.Owner?.Creature;
+
+        if (creature == null)
+            return false;
+
+        if (creature.HasPower<ComboStarterPower>())
+            return true;
+
+        var relic = card.Owner?.Relics
+            .OfType<KyoRelicBase>()
+            .FirstOrDefault();
+
+        return relic?.StoredCombo >= requiredCombo;
     }
 }

@@ -36,5 +36,18 @@
   "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ThornsPower:diff()} [gold]Thorns[/gold].",
 
   "KYO-HYPER_DRIVE.title": "HyperDrive",
-  "KYO-HYPER_DRIVE.description": "Gain {Energy:diff()} [gold]Energy[/gold]. Gain {PowerGauge:diff()} [gold]Power gauge[/gold]. Exhaust."
+  "KYO-HYPER_DRIVE.description": "Gain {Energy:diff()} [gold]Energy[/gold]. Gain {PowerGauge:diff()} [gold]Power gauge[/gold]. Exhaust.",
+
+  "KYO-FIGHTING_SPIRIT.description": "",
+  "KYO-FIGHTING_SPIRIT.title": "Fighting Spirit",
+
+  "KYO-NANASE.description": "",
+  "KYO-NANASE.title": "Nanase",
+  
+  "KYO-HEAVY_PUNCH.title": "Heavy Punch",
+  "KYO-HEAVY_PUNCH.description": "Deal {Damage:diff()} damage.\n10{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
+
+
+  "KYO-LIGHT_PUNCH.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage.",
+  "KYO-LIGHT_PUNCH.title": "Light Punch"
 }

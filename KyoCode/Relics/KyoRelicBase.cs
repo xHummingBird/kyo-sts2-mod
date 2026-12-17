@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
+using Kyo.KyoCode.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,6 +14,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Powers;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace Kyo.KyoCode.Relics;
 
@@ -37,6 +39,8 @@ public abstract class KyoRelicBase : KyoRelic
     // =============================================================
 
     public int ComboPlayedThisTurn { get; private set; }
+    
+    public int StrikeSequence { get; private set; } = 0;
 
     public int ComboPlayedThisCombat { get; private set; }
 
@@ -51,12 +55,22 @@ public abstract class KyoRelicBase : KyoRelic
     public override Task BeforeCombatStart()
     {
         SetCombo(0);
-
+        StrikeSequence = 0;
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
 
         if (StartingCombo > 0)
             GainCombo(StartingCombo);
+        
+        var room = Owner.RunState.CurrentRoom;
+
+        if (!room.RoomType.IsCombatRoom())
+            return Task.CompletedTask;
+        
+        BattleTheme.Play(
+            RunManager.Instance.NetService.NetId,
+            Owner.RunState.CurrentActIndex + 1,
+            room.RoomType);
 
         return Task.CompletedTask;
     }
@@ -300,13 +314,22 @@ public abstract class KyoRelicBase : KyoRelic
         object instance,
         string propertyName)
     {
-        return instance.GetType()
-            .GetProperty(
-                propertyName,
-                BindingFlags.Instance |
-                BindingFlags.Public |
-                BindingFlags.NonPublic)
-            ?.GetValue(instance);
+        try
+        {
+            PropertyInfo? property = instance
+                .GetType()
+                .GetProperty(
+                    propertyName,
+                    BindingFlags.Instance |
+                    BindingFlags.Public |
+                    BindingFlags.NonPublic);
+
+            return property?.GetValue(instance);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     // =============================================================
@@ -343,11 +366,6 @@ public abstract class KyoRelicBase : KyoRelic
     protected virtual void GainPowerGauge(int amount)
     {
         PowerGaugeManager.GainPowerGauge(Owner, amount);
-    }
-
-    public void GainPowerLevel(int amount)
-    {
-        GainCombo(amount * ComboPerPowerLevel);
     }
 
     public void SetCombo(int amount)
