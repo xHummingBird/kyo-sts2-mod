@@ -1,6 +1,11 @@
 using System;
 using BaseLib.Abstracts;
+using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Kyo.KyoCode.Mechanics;
 
@@ -37,6 +42,18 @@ public static class PowerGaugeManager
     public static bool HasPowerGauge(Player player, int amount)
     {
         return GetPowerGauge(player) >= amount;
+    }
+
+    public static int GetPowerGaugeCost(CardModel card, int baseCost)
+    {
+        if (card is not IFinisher || card.Owner == null)
+            return baseCost;
+
+        var creature = card.Owner.Creature;
+        bool discounted = creature.HasPower<ComboStarterPower>()
+            || creature.HasPower<ComboFollowUpPower>();
+
+        return discounted ? Math.Max(0, baseCost - 1) : baseCost;
     }
 
     public static bool TrySpendPowerGauge(Player player, int amount)

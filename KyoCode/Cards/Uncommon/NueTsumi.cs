@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -22,11 +23,20 @@ public class NueTsumi() : KyoCard(
         new BlockVar(7m, ValueProp.Move)
     ];
 
+    private bool HasPlayedComboThisTurn =>
+        CombatManager.Instance.History.CardPlaysFinished.Any(
+            entry =>
+                entry.HappenedThisTurn(CombatState) &&
+                entry.CardPlay.Card.Owner == Owner &&
+                entry.CardPlay.Card is ICombo);
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        bool hadCombo = HasPlayedComboThisTurn;
+
         await CommonActions.CardBlock(this, cardPlay);
 
-        if (cardSource is IGetsugaCard && dealer == Owner)
+        if (hadCombo)
         {
             await PowerCmd.Apply<BlockNextTurnPower>(
                 choiceContext,

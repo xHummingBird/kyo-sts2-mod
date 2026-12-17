@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -9,13 +10,17 @@ using Kyo.KyoCode.Mechanics;
 
 namespace Kyo.KyoCode.Cards.Rare;
 
-public class BurningSpirit() : KyoCard(
-    0,
-    CardType.Skill,
-    CardRarity.Rare,
-    TargetType.AnyEnemy
-)
+public class BurningSpirit : KyoCard
 {
+    public BurningSpirit() : base(
+        0,
+        CardType.Skill,
+        CardRarity.Rare,
+        TargetType.AnyEnemy)
+    {
+        CustomResources<PowerGauge>.SetXCost(this);
+    }
+
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
         CardKeyword.Exhaust
@@ -28,8 +33,8 @@ public class BurningSpirit() : KyoCard(
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        int spent = PowerGaugeManager.GetPowerGauge(Owner);
-        if (spent <= 0 || !PowerGaugeManager.TrySpendPowerGauge(Owner, spent))
+        int spent = CustomResources<PowerGauge>.AmountSpent(play);
+        if (spent <= 0)
             return;
 
         for (int i = 0; i < spent; i++)

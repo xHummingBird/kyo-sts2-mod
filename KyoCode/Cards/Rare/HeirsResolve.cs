@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,7 +18,6 @@ public class HeirsResolve : KyoCard
     {
         CustomResources<PowerGauge>.SetCanonicalCost(this, 5);
     }
-
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
         CardKeyword.Exhaust
@@ -28,6 +28,7 @@ public class HeirsResolve : KyoCard
         PowerGaugeManager.GainPowerGauge(Owner, PowerGaugeManager.MaxPowerGauge);
         await Task.CompletedTask;
     }
+
     protected override void OnUpgrade()
     {
         AddKeyword(CardKeyword.Retain);
