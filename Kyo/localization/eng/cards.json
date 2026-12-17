@@ -3,5 +3,23 @@
   "KYO-STRIKE_KYO.description": "Deal {Damage:diff()} damage.",
 
   "KYO-DEFEND_KYO.title": "Defend",
-  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]."
+  "KYO-DEFEND_KYO.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "KYO-INVULNERABILITY_STARTUP.title": "Invulnerability Startup",
+  "KYO-INVULNERABILITY_STARTUP.description": "This turn, gain {BlockPerAttack} [gold]Block[/gold] for every Attack card played.",
+
+  "KYO-BLOCK_KYO.title": "Block",
+  "KYO-BLOCK_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]. Consume 1 power. If you do, gain {BonusBlock} additional [gold]Block[/gold].",
+
+  "KYO-AUTO_GUARD.title": "Auto Guard",
+  "KYO-AUTO_GUARD.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "KYO-COUNTER.title": "Counter",
+  "KYO-COUNTER.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, blocked damage is reflected to the enemy.",
+
+  "KYO-PROJECTILE_REFLECT.title": "Projectile Reflect",
+  "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ThornsPower:diff()} [gold]Thorns[/gold].",
+
+  "KYO-HYPER_DRIVE.title": "HyperDrive",
+  "KYO-HYPER_DRIVE.description": "Gain {Energy:diff()} [gold]Energy[/gold]. Gain {PowerGauge:diff()} [gold]Power gauge[/gold]. Exhaust."
 }

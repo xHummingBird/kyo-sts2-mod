@@ -163,6 +163,11 @@ public abstract class KyoRelicBase : KyoRelic
             _comboIncreasedThisTurn = true;
     }
 
+    public void GainPowerLevel(int amount)
+    {
+        GainCombo(amount * ComboPerPowerLevel);
+    }
+
     public void SetCombo(int amount)
     {
         StoredCombo = Math.Clamp(amount, 0, MaxCombo);

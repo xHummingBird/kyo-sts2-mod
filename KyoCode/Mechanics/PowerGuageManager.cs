@@ -29,4 +29,9 @@ public static class PowerGaugeManager
     {
         FindKyoRelic(player)?.SetCombo(0);
     }
+
+    public static void GainPower(Player player, int amount)
+    {
+        FindKyoRelic(player)?.GainPowerLevel(amount);
+    }
 }
