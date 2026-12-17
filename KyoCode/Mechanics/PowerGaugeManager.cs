@@ -38,4 +38,26 @@ public static class PowerGaugeManager
     {
         return GetPowerGauge(player) >= amount;
     }
+
+    public static bool TrySpendPowerGauge(Player player, int amount)
+    {
+        if (amount <= 0 || !HasPowerGauge(player, amount))
+            return false;
+
+        CustomResources<PowerGauge>
+            .Get(player.PlayerCombatState!)
+            .ModifyAmount(-amount);
+
+        return true;
+    }
+
+    public static void Reset(Player player)
+    {
+        if (player.PlayerCombatState == null)
+            return;
+
+        CustomResources<PowerGauge>
+            .Get(player.PlayerCombatState)
+            .ModifyAmount(-GetPowerGauge(player));
+    }
 }

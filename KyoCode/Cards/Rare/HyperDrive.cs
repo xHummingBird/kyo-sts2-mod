@@ -1,10 +1,8 @@
-using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Kyo.KyoCode.Cards;
-using Kyo.KyoCode.Mechanics;
+using Kyo.KyoCode.Powers;
 
 namespace Kyo.KyoCode.Cards.Rare;
 
@@ -15,24 +13,13 @@ public class HyperDrive() : KyoCard(
     TargetType.Self
 )
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CardKeyword.Exhaust
-    ];
-
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new EnergyVar(2),
-        new DynamicVar("PowerGauge", 2m)
-    ];
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
-    }
-
-    protected override void OnUpgrade()
-    {
-        DynamicVars["PowerGauge"].UpgradeValueBy(1m);
+        await PowerCmd.Apply<HyperDrivePower>(
+            choiceContext,
+            Owner.Creature,
+            1m,
+            Owner.Creature,
+            this);
     }
 }
