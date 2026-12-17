@@ -66,5 +66,11 @@
   "KYO-NUE_TSUMI.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a combo this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
 
   "KYO-IGNITE.title": "Ignite",
-  "KYO-IGNITE.description": "Apply {BurnPower:diff()} [gold]Burn[/gold]."
+  "KYO-IGNITE.description": "Apply {BurnPower:diff()} [gold]Burn[/gold].",
+
+  "KYO-CROSS_UP_FEINT.title": "Cross-Up Feint",
+  "KYO-CROSS_UP_FEINT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "KYO-COCKY_TAUNT.title": "Cocky Taunt",
+  "KYO-COCKY_TAUNT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold]."
 }
