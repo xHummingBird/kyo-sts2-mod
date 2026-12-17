@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using Kyo.KyoCode.Mechanics;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Kyo.KyoCode.Powers;
 

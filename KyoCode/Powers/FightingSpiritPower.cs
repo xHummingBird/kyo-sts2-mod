@@ -26,6 +26,6 @@ public class FightingSpiritPower : KyoPower
             Owner,
             Amount,
             Owner,
-            this);
+            null, false);
     }
 }

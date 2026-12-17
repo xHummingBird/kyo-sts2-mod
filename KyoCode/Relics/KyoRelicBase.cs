@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Kyo.KyoCode.Relics;
 
@@ -92,9 +93,9 @@ public abstract class KyoRelicBase : KyoRelic
     // =============================================================
 
     public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
         CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+        IEnumerable<Creature> participants)
     {
         if (side != Owner.Creature.Side)
             return;

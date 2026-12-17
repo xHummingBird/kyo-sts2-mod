@@ -25,5 +25,13 @@
 
   "KYO-KENPO_PROFICIENCY_POWER.title": "Kenpo Proficiency",
   "KYO-KENPO_PROFICIENCY_POWER.description": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold].",
-  "KYO-KENPO_PROFICIENCY_POWER.smartDescription": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold]."
+  "KYO-KENPO_PROFICIENCY_POWER.smartDescription": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold].",
+
+  "KYO-POWER_GAUGE_POWER.title": "Power Gauge",
+  "KYO-POWER_GAUGE_POWER.description": "Your current [gold]Power[/gold] level, gained from [gold]Combo[/gold].",
+  "KYO-POWER_GAUGE_POWER.smartDescription": "Your current [gold]Power[/gold] level is [blue]{Amount}[/blue], gained from [gold]Combo[/gold].",
+
+  "KYO-COUNTER_POWER.title": "Counter",
+  "KYO-COUNTER_POWER.description": "Blocked damage is reflected to the attacker this turn.",
+  "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn."
 }

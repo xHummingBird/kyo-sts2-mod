@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
 using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Kyo.KyoCode.Mechanics;
 

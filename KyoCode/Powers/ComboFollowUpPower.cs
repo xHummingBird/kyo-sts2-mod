@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Kyo.KyoCode.Mechanics;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Kyo.KyoCode.Powers;
 

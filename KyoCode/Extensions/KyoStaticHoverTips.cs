@@ -33,11 +33,11 @@ public static class KyoStaticHoverTips
                 "KYO_COMBO.description"));
 
     public static readonly IHoverTip ComboFinisher =
-    new HoverTip(
-        new LocString(
-            "static_hover_tips",
-            "KYO_COMBO_FINISHER.title"),
-        new LocString(
-            "static_hover_tips",
-            "KYO_COMBO_FINISHER.description"));
+        new HoverTip(
+            new LocString(
+                "static_hover_tips",
+                "KYO_COMBO_FINISHER.title"),
+            new LocString(
+                "static_hover_tips",
+                "KYO_COMBO_FINISHER.description"));
 }
