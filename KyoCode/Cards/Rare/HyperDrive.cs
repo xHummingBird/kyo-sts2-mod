@@ -29,7 +29,6 @@ public class HyperDrive() : KyoCard(
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
-        //PowerGaugeManager.GainPower(Owner, DynamicVars["PowerGauge"].IntValue);
     }
 
     protected override void OnUpgrade()

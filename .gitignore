@@ -45,3 +45,6 @@ riderModule.iml
 Thumbs.db
 *.swp
 *~
+.godot/
+/_ReSharper.Caches/
+Directory.Build.props
