@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
+using Kyo.KyoCode.Cards.Basic;
 using Kyo.KyoCode.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -61,6 +62,15 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (StartingCombo > 0)
             GainCombo(StartingCombo);
+        
+        if (Owner.Character is Character.Kyo kyo)
+        {
+            kyo.ForgetCombatHomePosition();
+
+            kyo.RememberCombatHomePosition(
+                Owner.Creature,
+                overwrite: true);
+        }
         
         var room = Owner.RunState.CurrentRoom;
 
@@ -130,6 +140,12 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (followUpPower != null)
             await PowerCmd.Remove(followUpPower);
+        
+        if (!creature.IsDead &&
+            Owner.Character is Character.Kyo kyo)
+        {
+            await kyo.ReturnToCombatHome(creature);
+        }
     }
 
     // =============================================================
@@ -147,6 +163,15 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (card.Owner != Owner)
             return;
+
+        if (card is StrikeKyo)
+        {
+            StrikeSequence = (StrikeSequence + 1) % 3;
+        }
+        else
+        {
+            StrikeSequence = 0;
+        }
 
         if (card.Type != CardType.Attack)
             return;
