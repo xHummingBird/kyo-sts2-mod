@@ -24,7 +24,7 @@
   "KYO-INVULNERABILITY_STARTUP.description": "This turn, gain {BlockPerAttack} [gold]Block[/gold] for every Attack card played.",
 
   "KYO-BLOCK_KYO.title": "Block",
-  "KYO-BLOCK_KYO.description": "Gain {Block:diff()} [gold]Block[/gold]. Consume 1 power. If you do, gain {BonusBlock} additional [gold]Block[/gold].",
+  "KYO-BLOCK_KYO.description": "Spend 1 [gold]Power gauge[/gold] to gain {Block:diff()} [gold]Block[/gold].",
 
   "KYO-AUTO_GUARD.title": "Auto Guard",
   "KYO-AUTO_GUARD.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} {Cards:plural:card|cards}.",
@@ -36,23 +36,53 @@
   "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ThornsPower:diff()} [gold]Thorns[/gold].",
 
   "KYO-HYPER_DRIVE.title": "HyperDrive",
-  "KYO-HYPER_DRIVE.description": "Gain {Energy:diff()} [gold]Energy[/gold]. Gain {PowerGauge:diff()} [gold]Power gauge[/gold]. Exhaust.",
+  "KYO-HYPER_DRIVE.description": "All your attacks are free this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
 
-  "KYO-FIGHTING_SPIRIT.description": "",
+  "KYO-FIGHTING_SPIRIT.description": "At the start of your turn, gain {FightingSpiritPower:diff()} [gold]Vigor[/gold].",
   "KYO-FIGHTING_SPIRIT.title": "Fighting Spirit",
 
   "KYO-ARAGAMI.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nApply {BurnPower:diff()} [gold]Burn[/gold].",
   "KYO-ARAGAMI.title": "114 Shiki: Aragami",
 
-  "KYO-NANASE.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage.",
-  "KYO-NANASE.title": "125 Shiki: Nanase",
-  
+  "KYO-NANASE.description": "[gold]Finisher[/gold]. Deal {Damage:diff()} damage.",
+  "KYO-NANASE.title": "Nanase",
+
   "KYO-HEAVY_PUNCH.title": "Heavy Punch",
-  "KYO-HEAVY_PUNCH.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage.\n10{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
+  "KYO-HEAVY_PUNCH.description": "Deal {Damage:diff()} damage.\n10{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
 
   "KYO-LIGHT_PUNCH.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage.",
   "KYO-LIGHT_PUNCH.title": "Light Punch",
 
   "KYO-KONOKIZU.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage. \n20{comboIcon}: Double the enemy's [gold]Burn[/gold].",
-  "KYO-KONOKIZU.title": "128 Shiki: Konokizu"
+  "KYO-KONOKIZU.title": "128 Shiki: Konokizu",
+
+  "KYO-BACKSTEP.title": "Backstep",
+  "KYO-BACKSTEP.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a [gold]Finisher[/gold] or [gold]Follow-Up[/gold] this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
+
+  "KYO-SPARK_THE_FLAME.title": "Spark the Flame",
+  "KYO-SPARK_THE_FLAME.description": "Gain {Energy:diff()} [gold]Energy[/gold]. [gold]Exhaust[/gold].",
+
+  "KYO-WALL_BOUNCE.title": "Wall Bounce",
+  "KYO-WALL_BOUNCE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].",
+
+  "KYO-RESET.title": "Reset",
+  "KYO-RESET.description": "Gain {Block:diff()} [gold]Block[/gold]. Retain your hand this turn. Next turn, gain {Energy:diff()} [gold]Energy[/gold].",
+
+  "KYO-NUE_TSUMI.title": "910-Shiki: Nue Tsumi",
+  "KYO-NUE_TSUMI.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a combo this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
+
+  "KYO-IGNITE.title": "Ignite",
+  "KYO-IGNITE.description": "Apply {BurnPower:diff()} [gold]Burn[/gold].",
+
+  "KYO-CROSS_UP_FEINT.title": "Cross-Up Feint",
+  "KYO-CROSS_UP_FEINT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "KYO-COCKY_TAUNT.title": "Cocky Taunt",
+  "KYO-COCKY_TAUNT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "KYO-BURNING_SPIRIT.title": "Burning Spirit",
+  "KYO-BURNING_SPIRIT.description": "Spend X {resourceIcon}. Your next X Attacks deal double damage. [gold]Exhaust[/gold]. [gold]Retain[/gold].",
+
+  "KYO-HEIRS_RESOLVE.title": "Heir's Resolve",
+  "KYO-HEIRS_RESOLVE.description": "Spend 5 [gold]Power gauge[/gold]. Gain 10 [gold]Power gauge[/gold]. [gold]Exhaust[/gold]. [gold]Retain[/gold]."
 }
