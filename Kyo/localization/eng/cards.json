@@ -84,5 +84,20 @@
   "KYO-BURNING_SPIRIT.description": "Spend X {resourceIcon}. Your next X Attacks deal double damage. [gold]Exhaust[/gold]. [gold]Retain[/gold].",
 
   "KYO-HEIRS_RESOLVE.title": "Heir's Resolve",
-  "KYO-HEIRS_RESOLVE.description": "Spend 5 [gold]Power gauge[/gold]. Gain 10 [gold]Power gauge[/gold]. [gold]Exhaust[/gold]. [gold]Retain[/gold]."
+  "KYO-HEIRS_RESOLVE.description": "Spend 5 [gold]Power gauge[/gold]. Gain 10 [gold]Power gauge[/gold]. [gold]Exhaust[/gold]. [gold]Retain[/gold].",
+
+  "KYO-KINDLE.title": "Kindle",
+  "KYO-KINDLE.description": "Next turn, gain {Energy:diff()} [gold]Energy[/gold] and {Gauge:diff()} [gold]Power gauge[/gold].",
+
+  "KYO-SAFE_JUMP.title": "Safe Jump",
+  "KYO-SAFE_JUMP.description": "Draw 2 cards. Gain {Gauge:diff()} [gold]Power gauge[/gold].",
+
+  "KYO-GUITAR_SOLO.title": "Guitar Solo",
+  "KYO-GUITAR_SOLO.description": "Gain {Gauge:diff()} [gold]Power gauge[/gold].",
+
+  "KYO-DRIVE_CANCEL.title": "Drive Cancel",
+  "KYO-DRIVE_CANCEL.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {Gauge:diff()} [gold]Power gauge[/gold].",
+
+  "KYO-MAX_CANCEL.title": "Max Cancel",
+  "KYO-MAX_CANCEL.description": "Exhaust 1 card. Add a random finisher to your hand. It is upgraded and free to play this turn. [gold]Exhaust[/gold]."
 }
