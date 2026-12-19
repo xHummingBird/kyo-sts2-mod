@@ -36,6 +36,9 @@ public class ComboReversal() : KyoCard(
 
         if (drawn.Any(c => c is IFollowUp || c is IFinisher))
         {
+            if (Owner.Creature.HasPower<ComboFollowUpPower>())
+                await PowerCmd.Remove<ComboFollowUpPower>(Owner.Creature);
+
             await PowerCmd.Apply<ComboStarterPower>(
                 choiceContext,
                 Owner.Creature,
