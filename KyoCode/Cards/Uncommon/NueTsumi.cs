@@ -28,7 +28,9 @@ public class NueTsumi() : KyoCard(
             entry =>
                 entry.HappenedThisTurn(CombatState) &&
                 entry.CardPlay.Card.Owner == Owner &&
-                entry.CardPlay.Card is ICombo);
+                entry.CardPlay.Card is IStarter ||
+                entry.CardPlay.Card is IFollowUp ||
+                entry.CardPlay.Card is IFinisher);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
