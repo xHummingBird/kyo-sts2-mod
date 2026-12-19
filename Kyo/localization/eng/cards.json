@@ -41,32 +41,21 @@
   "KYO-FIGHTING_SPIRIT.description": "At the start of your turn, gain {FightingSpiritPower:diff()} [gold]Vigor[/gold].",
   "KYO-FIGHTING_SPIRIT.title": "Fighting Spirit",
 
-<<<<<<< HEAD
   "KYO-ARAGAMI.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nApply {BurnPower:diff()} [gold]Burn[/gold].",
   "KYO-ARAGAMI.title": "114 Shiki: Aragami",
 
-  "KYO-NANASE.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage.",
-  "KYO-NANASE.title": "125 Shiki: Nanase",
-  
-  "KYO-HEAVY_PUNCH.title": "Heavy Punch",
-  "KYO-HEAVY_PUNCH.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage.\n10{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
-=======
   "KYO-NANASE.description": "[gold]Finisher[/gold]. Deal {Damage:diff()} damage.",
   "KYO-NANASE.title": "Nanase",
 
   "KYO-HEAVY_PUNCH.title": "Heavy Punch",
   "KYO-HEAVY_PUNCH.description": "Deal {Damage:diff()} damage.\n10{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
->>>>>>> d57a07d (feat: updated localization)
 
   "KYO-LIGHT_PUNCH.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage.",
   "KYO-LIGHT_PUNCH.title": "Light Punch",
 
-<<<<<<< HEAD
   "KYO-KONOKIZU.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage. \n20{comboIcon}: Double the enemy's [gold]Burn[/gold].",
   "KYO-KONOKIZU.title": "128 Shiki: Konokizu",
-  
-=======
->>>>>>> d57a07d (feat: updated localization)
+
   "KYO-WALL_BOUNCE.title": "Wall Bounce",
   "KYO-WALL_BOUNCE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].",
 
