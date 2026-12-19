@@ -99,5 +99,17 @@
   "KYO-DRIVE_CANCEL.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {Gauge:diff()} [gold]Power gauge[/gold].",
 
   "KYO-MAX_CANCEL.title": "Max Cancel",
-  "KYO-MAX_CANCEL.description": "Exhaust 1 card. Add a random finisher to your hand. It is upgraded and free to play this turn. [gold]Exhaust[/gold]."
+  "KYO-MAX_CANCEL.description": "Exhaust 1 card. Add a random finisher to your hand. It is upgraded and free to play this turn. [gold]Exhaust[/gold].",
+
+  "KYO-PERFECT_TIMING.title": "Perfect Timing",
+  "KYO-PERFECT_TIMING.description": "Gain {Gauge:diff()} [gold]Power gauge[/gold]. This turn, gain [gold]Strength[/gold] and [gold]Dexterity[/gold] equal to your current [gold]Power gauge[/gold].",
+
+  "KYO-SIDESTEP.title": "Sidestep",
+  "KYO-SIDESTEP.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "KYO-FLAME_BURST.title": "Flame Burst",
+  "KYO-FLAME_BURST.description": "Trigger [gold]Burn[/gold] on all enemies. [gold]Retain[/gold].",
+
+  "KYO-COMBO_REVERSAL.title": "Combo Reversal",
+  "KYO-COMBO_REVERSAL.description": "Draw {Cards:diff()} cards. If you drew any [gold]Follow[/gold] or [gold]Finisher[/gold], gain [gold]Combo Starter[/gold]."
 }
