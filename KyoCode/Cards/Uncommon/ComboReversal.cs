@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Kyo.KyoCode.Cards;
+using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Powers;
 

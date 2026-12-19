@@ -1,5 +1,6 @@
 using System.Linq;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Factories;
@@ -7,9 +8,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Kyo.KyoCode.Cards;
+using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
-
-namespace Kyo.KyoCode.Cards.Rare;
 
 public class MaxCancel() : KyoCard(
     1,
