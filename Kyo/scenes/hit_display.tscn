@@ -1,0 +1,73 @@
+[gd_scene load_steps=3 format=3 uid="uid://byg02vhroy386"]
+
+[ext_resource type="Texture2D" uid="uid://cvv20fyn65wln" path="res://Kyo/images/charui/combo_ui.png" id="1_l5l5o"]
+[ext_resource type="Texture2D" uid="uid://dlxc4xm5ks4v4" path="res://Kyo/images/charui/combo_bar.png" id="2_afu1k"]
+
+[node name="HitDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 40.0
+scale = Vector2(1.2, 1.2)
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l5l5o")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="bar1" type="Sprite2D" parent="."]
+position = Vector2(23.812, 18.603378)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar2" type="Sprite2D" parent="."]
+position = Vector2(35.2, 18.603)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar3" type="Sprite2D" parent="."]
+position = Vector2(46.5, 18.603)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar4" type="Sprite2D" parent="."]
+position = Vector2(58.000004, 18.603378)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar5" type="Sprite2D" parent="."]
+position = Vector2(69.4, 18.603)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar6" type="Sprite2D" parent="."]
+position = Vector2(80.7, 18.602)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar7" type="Sprite2D" parent="."]
+position = Vector2(92.000015, 18.603378)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar8" type="Sprite2D" parent="."]
+position = Vector2(103.5, 18.603)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar9" type="Sprite2D" parent="."]
+position = Vector2(114.8, 18.602)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")
+
+[node name="bar10" type="Sprite2D" parent="."]
+position = Vector2(126.2, 18.602)
+scale = Vector2(0.029341463, 0.024889546)
+texture = ExtResource("2_afu1k")

@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4q3q3f3mclf0"]
+
+[ext_resource type="Texture2D" uid="uid://fj4f5rmm5xwy" path="res://Kyo/images/charui/combo_hits.png" id="1_8qg3x"]
+[ext_resource type="Shader" uid="uid://chuw1mfdxj6e3" path="res://Kyo/shaders/combo_gradient.gdshader" id="2_slhxv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j40sb"]
+shader = ExtResource("2_slhxv")
+shader_parameter/top_color = Color(1, 0.902, 0.541, 1)
+shader_parameter/middle_color = Color(0.949, 0.541, 0.094, 1)
+shader_parameter/bottom_color = Color(0.788, 0.29, 0.039, 1)
+shader_parameter/gradient_height = 75.0
+
+[node name="ComboDisplay" type="Control"]
+layout_mode = 3
+anchor_top = 0.83300006
+anchor_right = 0.034
+anchor_bottom = 0.85400003
+offset_top = 0.35992432
+offset_right = 0.7199936
+offset_bottom = -0.32000732
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_8qg3x")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ComboLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_j40sb")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031000001
+anchor_top = -1.8180001
+anchor_right = 0.95800006
+anchor_bottom = 0.80700004
+offset_left = 0.02399993
+offset_top = -0.003993988
+offset_right = 0.03199768
+offset_bottom = -0.0039978027
+bbcode_enabled = true
