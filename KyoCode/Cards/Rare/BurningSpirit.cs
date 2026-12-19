@@ -3,10 +3,10 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.HoverTips;
 using Kyo.KyoCode.Cards;
 using Kyo.KyoCode.Mechanics;
+using Kyo.KyoCode.Powers;
 
 namespace Kyo.KyoCode.Cards.Rare;
 
@@ -26,9 +26,9 @@ public class BurningSpirit : KyoCard
         CardKeyword.Exhaust
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        new DamageVar(3m, ValueProp.Move)
+        HoverTipFactory.FromPower<BurningSpiritPower>()
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -37,12 +37,12 @@ public class BurningSpirit : KyoCard
         if (spent <= 0)
             return;
 
-        for (int i = 0; i < spent; i++)
-        {
-            await CommonActions.CardAttack(this, play)
-                .WithHitFx(null)
-                .Execute(choiceContext);
-        }
+        await PowerCmd.Apply<BurningSpiritPower>(
+            choiceContext,
+            Owner.Creature,
+            spent,
+            Owner.Creature,
+            this);
     }
 
     protected override void OnUpgrade()

@@ -41,5 +41,9 @@
   
   "KYO-HYPER_DRIVE_POWER.title": "HyperDrive",
   "KYO-HYPER_DRIVE_POWER.description": "Attacks cost 0 this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
-  "KYO-HYPER_DRIVE_POWER.smartDescription": "Attacks cost 0 this turn. Lose all [gold]Power gauge[/gold] at the end of the turn."
+  "KYO-HYPER_DRIVE_POWER.smartDescription": "Attacks cost 0 this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
+
+  "KYO-BURNING_SPIRIT_POWER.title": "Burning Spirit",
+  "KYO-BURNING_SPIRIT_POWER.description": "Your next Attacks deal double damage.",
+  "KYO-BURNING_SPIRIT_POWER.smartDescription": "Your next {Amount} {Amount:plural:Attack|Attacks} deal double damage."
 }

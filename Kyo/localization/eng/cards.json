@@ -56,6 +56,12 @@
   "KYO-KONOKIZU.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage. \n20{comboIcon}: Double the enemy's [gold]Burn[/gold].",
   "KYO-KONOKIZU.title": "128 Shiki: Konokizu",
 
+  "KYO-BACKSTEP.title": "Backstep",
+  "KYO-BACKSTEP.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a [gold]Finisher[/gold] or [gold]Follow-Up[/gold] this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
+
+  "KYO-SPARK_THE_FLAME.title": "Spark the Flame",
+  "KYO-SPARK_THE_FLAME.description": "Gain {Energy:diff()} [gold]Energy[/gold]. [gold]Exhaust[/gold].",
+
   "KYO-WALL_BOUNCE.title": "Wall Bounce",
   "KYO-WALL_BOUNCE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].",
 
@@ -75,7 +81,7 @@
   "KYO-COCKY_TAUNT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
 
   "KYO-BURNING_SPIRIT.title": "Burning Spirit",
-  "KYO-BURNING_SPIRIT.description": "Spend all [gold]Power gauge[/gold]. Deal {Damage:diff()} damage X times, where X is the [gold]Power gauge[/gold] spent. [gold]Exhaust[/gold]. [gold]Retain[/gold].",
+  "KYO-BURNING_SPIRIT.description": "Spend X {resourceIcon}. Your next X Attacks deal double damage. [gold]Exhaust[/gold]. [gold]Retain[/gold].",
 
   "KYO-HEIRS_RESOLVE.title": "Heir's Resolve",
   "KYO-HEIRS_RESOLVE.description": "Spend 5 [gold]Power gauge[/gold]. Gain 10 [gold]Power gauge[/gold]. [gold]Exhaust[/gold]. [gold]Retain[/gold]."
