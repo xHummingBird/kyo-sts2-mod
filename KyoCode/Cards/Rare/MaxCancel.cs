@@ -11,6 +11,8 @@ using Kyo.KyoCode.Cards;
 using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
 
+namespace Kyo.KyoCode.Cards.Rare;
+
 public class MaxCancel() : KyoCard(
     1,
     CardType.Skill,
