@@ -4,6 +4,7 @@ using Kyo.KyoCode.Extensions;
 using Godot;
 using HarmonyLib;
 using Kyo.KyoCode.Cards.Basic;
+using Kyo.KyoCode.Cards.Uncommon;
 using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Characters;
@@ -39,8 +40,11 @@ public class Kyo : PlaceholderCharacterModel
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
-        ModelDb.Card<StrikeKyo>(),
-        ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<HeavyPunch>(),
+        ModelDb.Card<LightPunch>(),
+        ModelDb.Card<Nanase>(),
+        ModelDb.Card<Aragami>(),
+        ModelDb.Card<Konokizu>(),
         ModelDb.Card<DefendKyo>(),
         ModelDb.Card<DefendKyo>(),
         ModelDb.Card<DefendKyo>(),
@@ -114,7 +118,7 @@ public class Kyo : PlaceholderCharacterModel
     //     "res://Kyo/scenes/kyo_merchant.tscn";
 
     public override string CharacterSelectSfx =>
-        "res://Kyo/sounds/run_start.wav";
+        "res://Kyo/sounds/victory_3.ogg";
 
 
     // =========================================================

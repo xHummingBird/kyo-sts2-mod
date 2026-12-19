@@ -1,6 +1,8 @@
 ﻿using BaseLib.Utils;
 using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
+using Kyo.KyoCode.Powers;
+using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -26,7 +28,8 @@ public class HeavyPunch() : KyoCard(
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        KyoStaticHoverTips.ComboHits
+        KyoStaticHoverTips.ComboHits,
+        HoverTipFactory.FromPower<ComboFollowUpPower>()
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -40,11 +43,19 @@ public class HeavyPunch() : KyoCard(
                 ownerCreature,
                 "konokizu",
                 forceRestart: true);
-
-            AudioHelper.PlayRandomPhrase();
+            var relic = Owner.Relics
+                .OfType<KyoRelicBase>()
+                .FirstOrDefault();
+            if (relic.BodyGa == 1)
+            {
+                AudioHelper.PlayRandomBodyGa2();
+                relic.BodyGa = 0;
+            }
+            else
+                AudioHelper.PlayRandomPhrase();
             await Task.Delay(150);
             kyo.PlayVfxOnTarget(play.Target, "res://Kyo/scenes/vfx.tscn", "hit");
-            SfxCmd.Play("res://Kyo/sfx/punch_hit_2.ogg", 0.8f);
+            SfxCmd.Play("res://Kyo/sfx/punch_hit_2.ogg", 0.7f);
         }
         await CommonActions.CardAttack(this, play)
             .WithHitFx(null)

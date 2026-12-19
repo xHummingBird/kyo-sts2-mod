@@ -71,6 +71,19 @@ public static class AudioHelper
         "victory_2.ogg",
     };
 
+    private static readonly string[] bodyGa1Sfx =
+    {
+        "bodyga_1.ogg",
+        "bodyga_2.ogg",
+    };
+
+    private static readonly string[] bodyGa2Sfx =
+    {
+        "bodyga2_1.ogg",
+        "bodyga2_2.ogg",
+        "bodyga2_3.ogg",
+    };
+
     private static readonly string[] gameoverSfx =
     {
         "gameover (1).wav",
@@ -174,5 +187,15 @@ public static class AudioHelper
     public static void PlayRandomGameover()
     {
         PlayRandom(gameoverSfx);
+    }
+    
+    public static void PlayRandomBodyGa1()
+    {
+        PlayRandom(bodyGa1Sfx);
+    }
+    
+    public static void PlayRandomBodyGa2()
+    {
+        PlayRandom(bodyGa2Sfx);
     }
 }

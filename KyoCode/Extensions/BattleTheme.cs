@@ -58,19 +58,19 @@ public static class BattleTheme
     private static readonly MusicTrack VictoryFanfare =
         new(
             "res://Kyo/music/1-13. Winner.mp3",
-            -5f
+            -8f
         );
 
     private static readonly MusicTrack VictoryFanfareShort =
         new(
             "res://Kyo/music/1-13. Winner.mp3",
-            -5f
+            -8f
         );
 
     private static readonly MusicTrack GameOverTheme =
         new(
             "res://Kyo/music/1-22. Loser.mp3",
-            -5f
+            -8f
         );
 
     // ============================================================
@@ -81,7 +81,7 @@ public static class BattleTheme
     [
         new(
             "res://Kyo/music/1-09. Esaka Continues... (Japan Team).mp3",
-            -5f
+            -8f
         )
     ];
 

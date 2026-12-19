@@ -1,6 +1,8 @@
 ﻿using BaseLib.Utils;
 using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
+using Kyo.KyoCode.Powers;
+using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,6 +23,11 @@ public class LightPunch() : KyoCard(
         new DamageVar(3, ValueProp.Move),
     ];
     
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<ComboStarterPower>(),
+    ];
+    
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var ownerCreature = Owner?.Creature;
@@ -31,11 +38,19 @@ public class LightPunch() : KyoCard(
                 ownerCreature,
                 "aragami",
                 forceRestart: true);
-
-            AudioHelper.PlayRandomAttack();
+            var relic = Owner.Relics
+                .OfType<KyoRelicBase>()
+                .FirstOrDefault();
+            if (relic.BodyGa == 0)
+            {
+                AudioHelper.PlayRandomBodyGa1();
+                relic.BodyGa = 1;
+            }
+            else
+                AudioHelper.PlayRandomBodyGa2();
             await Task.Delay(200);
             kyo.PlayVfxOnTarget(play.Target, "res://Kyo/scenes/vfx.tscn", "hit");
-            SfxCmd.Play("res://Kyo/sfx/punch_hit_1.ogg", 0.8f);
+            SfxCmd.Play("res://Kyo/sfx/punch_hit_1.ogg", 0.7f);
         }
         await CommonActions.CardAttack(this, play)
             .WithHitFx(null)

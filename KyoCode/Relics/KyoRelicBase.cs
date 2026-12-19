@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -27,6 +28,8 @@ public abstract class KyoRelicBase : KyoRelic
     public virtual int MaxCombo => 999;
 
     protected virtual int StartingCombo => 0;
+    
+    protected virtual int StartingPowerGauge => 2;
 
     protected virtual int ComboPerPowerGauge => 10;
 
@@ -42,6 +45,7 @@ public abstract class KyoRelicBase : KyoRelic
     public int ComboPlayedThisTurn { get; private set; }
     
     public int StrikeSequence { get; private set; } = 0;
+    public int BodyGa { get; set; } = 0;
 
     public int ComboPlayedThisCombat { get; private set; }
 
@@ -57,11 +61,15 @@ public abstract class KyoRelicBase : KyoRelic
     {
         SetCombo(0);
         StrikeSequence = 0;
+        BodyGa = 0;
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
 
         if (StartingCombo > 0)
             GainCombo(StartingCombo);
+        
+        if (StartingPowerGauge > 0)
+            GainPowerGauge(StartingPowerGauge);
         
         if (Owner.Character is Character.Kyo kyo)
         {
@@ -75,6 +83,9 @@ public abstract class KyoRelicBase : KyoRelic
         var room = Owner.RunState.CurrentRoom;
 
         if (!room.RoomType.IsCombatRoom())
+            return Task.CompletedTask;
+        
+        if (!LocalContext.IsMe(Owner))
             return Task.CompletedTask;
         
         BattleTheme.Play(
@@ -91,6 +102,21 @@ public abstract class KyoRelicBase : KyoRelic
 
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
+        
+        Creature? creature = Owner?.Creature;
+    
+        if (creature == null)
+            return Task.CompletedTask;
+        
+        if (!LocalContext.IsMe(creature))
+            return Task.CompletedTask;
+        
+        bool isBoss =
+            room.RoomType == RoomType.Boss;
+        
+        BattleTheme.PlayVictoryFanfare(
+            RunManager.Instance.NetService.NetId,
+            isBoss);
 
         return Task.CompletedTask;
     }

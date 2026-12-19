@@ -1,19 +1,19 @@
 {
   "KYO-COMBO_STARTER_POWER.title": "Combo Starter",
-  "KYO-COMBO_STARTER_POWER.description": "Playing a [gold]Starter[/gold] Attack prepares a [gold]Combo[/gold]. Playing a [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement. Playing a [gold]Finisher[/gold] reduces its [red]Power Gauge[/red] cost by 1.",
-  "KYO-COMBO_STARTER_POWER.smartDescription": "Your next [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement, or your next [gold]Finisher[/gold] costs 1 less [red]Power Gauge[/red].",
+  "KYO-COMBO_STARTER_POWER.description": "Playing a [gold]Starter[/gold] Attack prepares a [gold]Combo[/gold]. Playing a [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement. Playing a [gold]Finisher[/gold] reduces its [img]res://Kyo/images/charui/power_gauge_text.png[/img] cost by 1.",
+  "KYO-COMBO_STARTER_POWER.smartDescription": "Your next [gold]Follow-Up[/gold] Attack bypasses its [gold]Combo Hits[/gold] requirement, or your next [gold]Finisher[/gold] costs 1 less [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
 
   "KYO-COMBO_FOLLOW_UP_POWER.title": "Combo Follow-Up",
-  "KYO-COMBO_FOLLOW_UP_POWER.description": "Playing a [gold]Follow-Up[/gold] Attack prepares a [gold]Finisher[/gold]. Playing a [gold]Finisher[/gold] reduces its [red]Power Gauge[/red] cost by 1.",
-  "KYO-COMBO_FOLLOW_UP_POWER.smartDescription": "Your next [gold]Finisher[/gold] costs 1 less [red]Power Gauge[/red].",
+  "KYO-COMBO_FOLLOW_UP_POWER.description": "Playing a [gold]Follow-Up[/gold] Attack prepares a [gold]Finisher[/gold]. Playing a [gold]Finisher[/gold] reduces its [img]res://Kyo/images/charui/power_gauge_text.png[/img] cost by 1.",
+  "KYO-COMBO_FOLLOW_UP_POWER.smartDescription": "Your next [gold]Finisher[/gold] costs 1 less [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
 
   "KYO-COMBO_EXTENSION_POWER.title": "Combo Extension",
   "KYO-COMBO_EXTENSION_POWER.description": "[gold]Combo Starter[/gold] and [gold]Combo Follow-Up[/gold] persist between turns. [gold]Finisher[/gold] Attacks played in a [gold]Combo[/gold] deal 25% more damage.",
   "KYO-COMBO_EXTENSION_POWER.smartDescription": "[gold]Combo Starter[/gold] and [gold]Combo Follow-Up[/gold] persist between turns. [gold]Finisher[/gold] Attacks played in a [gold]Combo[/gold] deal {Amount}% more damage.",
 
   "KYO-KING_OF_FIGHTERS_POWER.title": "King of Fighters",
-  "KYO-KING_OF_FIGHTERS_POWER.description": "Whenever you play an Attack, gain 1 [red]Power Gauge[/red].",
-  "KYO-KING_OF_FIGHTERS_POWER.smartDescription": "Whenever you play an Attack, gain {Amount} [red]Power Gauge[/red].",
+  "KYO-KING_OF_FIGHTERS_POWER.description": "Whenever you play an Attack, gain [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+  "KYO-KING_OF_FIGHTERS_POWER.smartDescription": "Whenever you play an Attack, gain {Amount} [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
 
   "KYO-LEAD_GUITARIST_POWER.title": "Lead Guitarist",
   "KYO-LEAD_GUITARIST_POWER.description": "Whenever you perform a [gold]Combo[/gold], gain [gold]Strength[/gold].",
@@ -27,11 +27,15 @@
   "KYO-KENPO_PROFICIENCY_POWER.description": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold].",
   "KYO-KENPO_PROFICIENCY_POWER.smartDescription": "[gold]Finisher[/gold] cards gain [gold]Retain[/gold].",
 
-  "KYO-POWER_GAUGE_POWER.title": "Power Gauge",
-  "KYO-POWER_GAUGE_POWER.description": "Your current [gold]Power[/gold] level, gained from [gold]Combo[/gold].",
-  "KYO-POWER_GAUGE_POWER.smartDescription": "Your current [gold]Power[/gold] level is [blue]{Amount}[/blue], gained from [gold]Combo[/gold].",
-
   "KYO-COUNTER_POWER.title": "Counter",
   "KYO-COUNTER_POWER.description": "Blocked damage is reflected to the attacker this turn.",
-  "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn."
+  "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn.",
+
+  "KYO-BURN_POWER.description": "At the end of this creature's turn, take damage equal to [red]Burn[/red], then reduce [red]Burn[/red] by 1.",
+  "KYO-BURN_POWER.smartDescription": "At the end of this creature's turn, take [blue]{Amount}[/blue] damage, then reduce [red]Burn[/red] by 1.",
+  "KYO-BURN_POWER.title": "Burn",
+
+  "KYO-ETERNAL_FLAME_POWER.description": "[gold]Burn[/gold] triggers another time.",
+  "KYO-ETERNAL_FLAME_POWER.smartDescription": "[gold]Burn[/gold] triggers {Amount} more {Amount:plural:time|times}.",
+  "KYO-ETERNAL_FLAME_POWER.title": "Eternal Flame"
 }

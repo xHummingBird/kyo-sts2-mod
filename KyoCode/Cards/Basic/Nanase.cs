@@ -7,6 +7,7 @@ using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -17,13 +18,18 @@ public class Nanase : KyoCard, IFinisher
     public Nanase() : base(
         1,
         CardType.Attack,
-        CardRarity.Uncommon,
+        CardRarity.Basic,
         TargetType.AnyEnemy)
     {
         CustomResources<PowerGauge>.SetCanonicalCost(this, 2);
     }
     
     protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.IsEnhanced(this);
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        KyoStaticHoverTips.ComboFinisher,
+    ];
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(13, ValueProp.Move)];
 
@@ -37,11 +43,19 @@ public class Nanase : KyoCard, IFinisher
                 ownerCreature,
                 "nanase",
                 forceRestart: true);
-
-            AudioHelper.PlayRandomPhrase();
+            var relic = Owner.Relics
+                .OfType<KyoRelicBase>()
+                .FirstOrDefault();
+            if (relic.BodyGa == 1)
+            {
+                AudioHelper.PlayRandomBodyGa2();
+                relic.BodyGa = 0;
+            }
+            else
+                AudioHelper.PlayRandomPhrase();
             await Task.Delay(150);
             kyo.PlayVfxOnTarget(play.Target, "res://Kyo/scenes/vfx.tscn", "hit");
-            SfxCmd.Play("res://Kyo/sfx/kick_hit.ogg", 0.8f);
+            SfxCmd.Play("res://Kyo/sfx/kick_hit.ogg", 0.7f);
         }
         await CommonActions.CardAttack(this, play)
             .WithHitFx(null)
