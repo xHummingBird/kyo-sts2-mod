@@ -7,7 +7,7 @@ public static class AudioHelper
 {
     private static readonly Random rng = new Random();
 
-    private const float VoiceVolume = 0.8f;
+    private const float VoiceVolume = 0.7f;
 
     // =============================================================
     // VOICE CONFIGURATION

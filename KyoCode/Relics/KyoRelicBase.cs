@@ -235,15 +235,22 @@ public abstract class KyoRelicBase : KyoRelic
         if (card is IFollowUp && starterPower != null)
         {
             successfulCombos++;
+            GainCombo(2);
         }
 
         if (card is IFinisher)
         {
             if (starterPower != null)
+            {
                 successfulCombos++;
+                GainCombo(2);
+            }
 
             if (followUpPower != null)
+            {
                 successfulCombos++;
+                GainCombo(2);
+            }
         }
 
         if (successfulCombos > 0)
