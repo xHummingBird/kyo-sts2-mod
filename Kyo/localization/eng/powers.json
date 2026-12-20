@@ -45,5 +45,9 @@
 
   "KYO-BURNING_SPIRIT_POWER.title": "Burning Spirit",
   "KYO-BURNING_SPIRIT_POWER.description": "Your next Attacks deal double damage.",
-  "KYO-BURNING_SPIRIT_POWER.smartDescription": "Your next {Amount} {Amount:plural:Attack|Attacks} deal double damage."
+  "KYO-BURNING_SPIRIT_POWER.smartDescription": "Your next {Amount} {Amount:plural:Attack|Attacks} deal double damage.",
+
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.title": "Next Turn Power Gauge",
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.description": "At the start of your next turn, gain {Amount} [gold]Power gauge[/gold].",
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.smartDescription": "At the start of your next turn, gain {Amount} [gold]Power gauge[/gold]."
 }
