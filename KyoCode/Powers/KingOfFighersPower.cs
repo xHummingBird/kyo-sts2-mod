@@ -22,7 +22,7 @@ public class KingOfFightersPower : KyoPower
         if (cardPlay.Card.Type != CardType.Attack)
             return;
 
-        PowerGaugeManager.GainPowerGauge(
+        await PowerGaugeManager.GainPowerGaugeAsync(
             Owner.Player,
             Amount);
 

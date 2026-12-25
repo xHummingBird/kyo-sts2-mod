@@ -77,4 +77,33 @@ public static class PowerGaugeManager
             .Get(player.PlayerCombatState)
             .ModifyAmount(-GetPowerGauge(player));
     }
+    
+    public static async Task GainPowerGaugeAsync(
+        Player player,
+        int amount)
+    {
+        if (amount <= 0 || player.PlayerCombatState == null)
+            return;
+
+        var resource =
+            CustomResources<PowerGauge>.Get(
+                player.PlayerCombatState);
+
+        int actualGain = Math.Min(
+            amount,
+            MaxPowerGauge - resource.Amount);
+
+        if (actualGain <= 0)
+            return;
+
+        resource.ModifyAmount(actualGain);
+
+        var fistPower =
+            player.Creature.GetPower<FistOfTheKusanagiPower>();
+
+        if (fistPower != null)
+        {
+            await fistPower.OnPowerGaugeGained();
+        }
+    }
 }

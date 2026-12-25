@@ -84,6 +84,12 @@ public static class AudioHelper
         "bodyga2_3.ogg",
     };
 
+    private static readonly string[] moeroSfx =
+    {
+        "moero_1.ogg",
+        "moero_2.ogg",
+    };
+
     private static readonly string[] gameoverSfx =
     {
         "gameover (1).wav",
@@ -197,5 +203,10 @@ public static class AudioHelper
     public static void PlayRandomBodyGa2()
     {
         PlayRandom(bodyGa2Sfx);
+    }
+    
+    public static void PlayRandomMoero()
+    {
+        PlayRandom(moeroSfx);
     }
 }

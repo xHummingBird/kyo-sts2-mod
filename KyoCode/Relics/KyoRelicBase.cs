@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
 using Kyo.KyoCode.Cards.Basic;
+using Kyo.KyoCode.Cards.Common;
+using Kyo.KyoCode.Cards.Rare;
+using Kyo.KyoCode.Cards.Uncommon;
 using Kyo.KyoCode.Extensions;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -17,6 +20,7 @@ using Kyo.KyoCode.Powers;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Relics;
 
@@ -57,6 +61,63 @@ public abstract class KyoRelicBase : KyoRelic
     // COMBAT START / END
     // =============================================================
 
+    public override bool TryModifyEnergyCostInCombatLate(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+
+        if (card.Owner != Owner)
+            return false;
+
+        if (card.Pile?.Type != PileType.Hand &&
+            card.Pile?.Type != PileType.Play)
+            return false;
+
+        bool isFree = card switch
+        {
+            ShikiKai =>
+                StoredCombo >= 20 ||
+                Owner.Creature.HasPower<ComboStarterPower>(),
+
+            NarakuOtoshi =>
+                HasComboPlayedThisTurn,
+
+            _ => false
+        };
+
+        if (!isFree)
+            return false;
+
+        modifiedCost = 0;
+        return true;
+    }
+    
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (cardPlay.Card is not HeavyKick ||
+            dealer != Owner.Creature)
+        {
+            return 1m;
+        }
+
+        bool hasEnoughCombo = StoredCombo >= 25;
+
+        bool hasComboStarter =
+            Owner.Creature.HasPower<ComboStarterPower>();
+
+        return hasEnoughCombo || hasComboStarter
+            ? 2m
+            : 1m;
+    }
+    
     public override Task BeforeCombatStart()
     {
         SetCombo(0);
@@ -149,8 +210,15 @@ public abstract class KyoRelicBase : KyoRelic
     {
         if (side != Owner.Creature.Side)
             return;
+        
 
         Creature creature = Owner.Creature;
+        
+        if (!creature.IsDead &&
+            Owner.Character is Character.Kyo kyo)
+        {
+            await kyo.ReturnToCombatHome(creature);
+        }
 
         if (creature.HasPower<ComboExtensionPower>())
             return;
@@ -166,17 +234,42 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (followUpPower != null)
             await PowerCmd.Remove(followUpPower);
-        
-        if (!creature.IsDead &&
-            Owner.Character is Character.Kyo kyo)
-        {
-            await kyo.ReturnToCombatHome(creature);
-        }
     }
 
     // =============================================================
     // CARD PLAYED
     // =============================================================
+    
+    public async Task GainComboAsync(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        int previousCombo = StoredCombo;
+
+        StoredCombo = Math.Clamp(
+            StoredCombo + amount,
+            0,
+            MaxCombo);
+
+        int previousThreshold =
+            previousCombo / ComboPerPowerGauge;
+
+        int currentThreshold =
+            StoredCombo / ComboPerPowerGauge;
+
+        int powerGained =
+            currentThreshold - previousThreshold;
+
+        if (powerGained > 0)
+        {
+            await PowerGaugeManager.GainPowerGaugeAsync(
+                Owner,
+                powerGained);
+        }
+
+        InvokeDisplayAmountChanged();
+    }
 
     public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -214,7 +307,7 @@ public abstract class KyoRelicBase : KyoRelic
             comboGain = ModifyComboGain(card, comboGain);
 
         if (comboGain > 0)
-            GainCombo(comboGain);
+            await GainComboAsync(comboGain);
 
         // =========================================================
         // EXISTING SEQUENCE POWERS
@@ -255,6 +348,18 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (successfulCombos > 0)
         {
+            if (ComboPlayedThisTurn == 0)
+            {
+                int geShikiAmount =
+                    creature.GetPowerAmount<GeShikiTechniquePower>();
+
+                if (geShikiAmount > 0)
+                {
+                    PlayerCmd.GainEnergy(
+                        geShikiAmount,
+                        Owner);
+                }
+            }
             ComboPlayedThisTurn += successfulCombos;
             ComboPlayedThisCombat += successfulCombos;
 

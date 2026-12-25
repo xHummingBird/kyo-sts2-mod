@@ -34,12 +34,13 @@ public class KenpoProficiency() : KyoCard(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        await PowerCmd.Apply<KenpoProficiencyPower>(
-            choiceContext,
-            Owner.Creature,
-            1,
-            Owner.Creature,
-            this);
+        if (!Owner.Creature.HasPower<KenpoProficiencyPower>())
+            await PowerCmd.Apply<KenpoProficiencyPower>(
+                choiceContext,
+                Owner.Creature,
+                1,
+                Owner.Creature,
+                this);
 
         await PowerCmd.Apply<StrengthPower>(
             choiceContext,

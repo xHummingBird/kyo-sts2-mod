@@ -51,13 +51,13 @@ public class StrikeKyo() : KyoCard(
                 ownerCreature,
                 animation,
                 forceRestart: true);
-            if (relic.BodyGa == 1)
+            if (relic.BodyGa == 0)
             {
-                AudioHelper.PlayRandomBodyGa2();
-                relic.BodyGa = 0;
+                AudioHelper.PlayRandomBodyGa1();
+                relic.BodyGa = 1;
             }
             else
-                AudioHelper.PlayRandomAttack();
+                AudioHelper.PlayRandomBodyGa2();
             if (sequence == 1)
                 await Task.Delay(150);
             else await Task.Delay(200);

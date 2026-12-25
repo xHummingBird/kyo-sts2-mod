@@ -1,4 +1,5 @@
 using BaseLib.Hooks;
+using Kyo.KyoCode.Cards.Rare;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -28,5 +29,24 @@ public class ComboStarterPower : KyoPower, IModifyResourceCostInCombat<PowerGaug
             return originalCost;
 
         return Math.Max(0m, originalCost - 1m);
+    }
+    
+    public override bool TryModifyEnergyCostInCombatLate(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+
+        if (card.Owner.Creature != Owner ||
+            card is not ShikiKai ||
+            (card.Pile?.Type != PileType.Hand &&
+             card.Pile?.Type != PileType.Play))
+        {
+            return false;
+        }
+
+        modifiedCost = 0;
+        return true;
     }
 }

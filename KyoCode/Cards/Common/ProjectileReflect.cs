@@ -32,7 +32,7 @@ public class ProjectileReflect() : KyoCard(
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardBlock(this, cardPlay);
-        await PowerCmd.Apply<ThornsPower>(
+        await PowerCmd.Apply<ProjectileReflectPower>(
             choiceContext,
             Owner.Creature,
             DynamicVars["ThornsPower"].BaseValue,

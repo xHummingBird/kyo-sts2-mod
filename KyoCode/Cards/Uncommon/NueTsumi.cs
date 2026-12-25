@@ -7,7 +7,10 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using Kyo.KyoCode.Cards;
+using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
+using Kyo.KyoCode.Relics;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace Kyo.KyoCode.Cards.Uncommon;
 
@@ -24,26 +27,31 @@ public class NueTsumi() : KyoCard(
     ];
 
     private bool HasPlayedComboThisTurn =>
-        CombatManager.Instance.History.CardPlaysFinished.Any(
-            entry =>
-                entry.HappenedThisTurn(CombatState) &&
-                entry.CardPlay.Card.Owner == Owner &&
-                entry.CardPlay.Card is ICombo);
-
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+        Owner.Relics
+            .OfType<KyoRelicBase>()
+            .Any(relic => relic.HasComboPlayedThisTurn);
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        KyoStaticHoverTips.Combo
+    ];
+    
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
     {
-        bool hadCombo = HasPlayedComboThisTurn;
+        bool gainedCombo = HasPlayedComboThisTurn;
 
         await CommonActions.CardBlock(this, cardPlay);
 
-        if (hadCombo)
+        if (gainedCombo)
         {
-            await PowerCmd.Apply<BlockNextTurnPower>(
-                choiceContext,
-                Owner.Creature,
-                DynamicVars.Block.PreviewValue,
-                Owner.Creature,
-                this);
+            await CommonActions.CardBlock(this, cardPlay);
         }
+    }
+    
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

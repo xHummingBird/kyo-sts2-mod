@@ -31,19 +31,67 @@
   "KYO-COUNTER_POWER.description": "Blocked damage is reflected to the attacker this turn.",
   "KYO-COUNTER_POWER.smartDescription": "Blocked damage is reflected to the attacker this turn.",
 
+  "KYO-BURN_POWER.title": "Burn",
   "KYO-BURN_POWER.description": "At the end of this creature's turn, take damage equal to [red]Burn[/red], then reduce [red]Burn[/red] by 1.",
   "KYO-BURN_POWER.smartDescription": "At the end of this creature's turn, take [blue]{Amount}[/blue] damage, then reduce [red]Burn[/red] by 1.",
-  "KYO-BURN_POWER.title": "Burn",
 
+  "KYO-ETERNAL_FLAME_POWER.title": "Eternal Flame",
   "KYO-ETERNAL_FLAME_POWER.description": "[gold]Burn[/gold] triggers another time.",
   "KYO-ETERNAL_FLAME_POWER.smartDescription": "[gold]Burn[/gold] triggers {Amount} more {Amount:plural:time|times}.",
-  "KYO-ETERNAL_FLAME_POWER.title": "Eternal Flame",
-  
+
   "KYO-HYPER_DRIVE_POWER.title": "HyperDrive",
-  "KYO-HYPER_DRIVE_POWER.description": "Attacks cost 0 this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
-  "KYO-HYPER_DRIVE_POWER.smartDescription": "Attacks cost 0 this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
+  "KYO-HYPER_DRIVE_POWER.description": "Attacks cost 0 this turn. Lose all [img]res://Kyo/images/charui/power_gauge_text.png[/img] at the end of the turn.",
+  "KYO-HYPER_DRIVE_POWER.smartDescription": "Attacks cost 0 this turn. Lose all [img]res://Kyo/images/charui/power_gauge_text.png[/img] at the end of the turn.",
 
   "KYO-BURNING_SPIRIT_POWER.title": "Burning Spirit",
   "KYO-BURNING_SPIRIT_POWER.description": "Your next Attacks deal double damage.",
-  "KYO-BURNING_SPIRIT_POWER.smartDescription": "Your next {Amount} {Amount:plural:Attack|Attacks} deal double damage."
+  "KYO-BURNING_SPIRIT_POWER.smartDescription": "Your next {Amount} {Amount:plural:Attack|Attacks} deal double damage.",
+
+  "KYO-KUSANAGI_STYLE_POWER.title": "Kusanagi Style",
+  "KYO-KUSANAGI_STYLE_POWER.description": "At the start of your turn, gain 1 [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+  "KYO-KUSANAGI_STYLE_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+
+  "KYO-URA_SHIKI_MASTERY_POWER.title": "Ura Shiki Mastery",
+  "KYO-URA_SHIKI_MASTERY_POWER.description": "At the start of your turn, add 1 random [gold]Follow-Up[/gold] or [gold]Finisher[/gold] card to your [gold]Hand[/gold]. It gains [gold]Exhaust[/gold].",
+  "KYO-URA_SHIKI_MASTERY_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] random [gold]Follow-Up[/gold] or [gold]Finisher[/gold] {Amount:plural:card|cards} to your [gold]Hand[/gold]. {Amount:plural:It gains|They gain} [gold]Exhaust[/gold].",
+
+  "KYO-GE_SHIKI_TECHNIQUE_POWER.title": "Ge-shiki Technique",
+  "KYO-GE_SHIKI_TECHNIQUE_POWER.description": "The first time you perform a [gold]Combo[/gold] each turn, gain 1 [gold]Energy[/gold].",
+  "KYO-GE_SHIKI_TECHNIQUE_POWER.smartDescription": "The first time you perform a [gold]Combo[/gold] each turn, gain [blue]{Amount}[/blue] {energyPrefix:energyIcons(1)}.",
+
+  "KYO-SCION_OF_THE_SUN_POWER.title": "Scion of the Sun",
+  "KYO-SCION_OF_THE_SUN_POWER.description": "Enemies with [red]Burn[/red] take 25% more damage.",
+  "KYO-SCION_OF_THE_SUN_POWER.smartDescription": "Enemies with [red]Burn[/red] take {Amount}% more damage.",
+
+  "KYO-ZONING_KNOWLEDGE_POWER.title": "Zoning Knowledge",
+  "KYO-ZONING_KNOWLEDGE_POWER.description": "Whenever you spend [img]res://Kyo/images/charui/power_gauge_text.png[/img], gain [gold]Block[/gold].",
+  "KYO-ZONING_KNOWLEDGE_POWER.smartDescription": "Whenever you spend [img]res://Kyo/images/charui/power_gauge_text.png[/img], gain [blue]{Amount}[/blue] [gold]Block[/gold] per gauge spent.",
+
+  "KYO-FIST_OF_THE_KUSANAGI_POWER.title": "Fist of the Kusanagi!",
+  "KYO-FIST_OF_THE_KUSANAGI_POWER.description": "Whenever you gain or spend [img]res://Kyo/images/charui/power_gauge_text.png[/img], deal damage to ALL enemies.",
+  "KYO-FIST_OF_THE_KUSANAGI_POWER.smartDescription": "Whenever you gain or spend [img]res://Kyo/images/charui/power_gauge_text.png[/img], deal [blue]{Amount}[/blue] damage to ALL enemies.",
+
+  "KYO-PYROKINESIS_POWER.title": "Pyrokinesis",
+  "KYO-PYROKINESIS_POWER.description": "Whenever your Attacks deal unblocked damage, apply [red]Burn[/red].",
+  "KYO-PYROKINESIS_POWER.smartDescription": "Whenever your Attacks deal unblocked damage, apply [blue]{Amount}[/blue] [red]Burn[/red].",
+
+  "KYO-BLAZING_MOMENTUM_POWER.title": "Blazing Momentum",
+  "KYO-BLAZING_MOMENTUM_POWER.description": "Whenever you apply [red]Burn[/red], draw cards.",
+  "KYO-BLAZING_MOMENTUM_POWER.smartDescription": "Whenever you apply [red]Burn[/red], draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+  
+  "KYO-RELENTLESS_ASSAULT_POWER.title": "Relentless Assault",
+  "KYO-RELENTLESS_ASSAULT_POWER.description": "The first cards you play each turn are free to play.",
+  "KYO-RELENTLESS_ASSAULT_POWER.smartDescription": "The first [blue]{Amount}[/blue] {Amount:plural:card|cards} you play each turn are free to play.",
+
+  "KYO-CHAIN_REACTION_POWER.title": "Chain Reaction",
+  "KYO-CHAIN_REACTION_POWER.description": "Whenever you apply [red]Burn[/red], deal damage to ALL enemies.",
+  "KYO-CHAIN_REACTION_POWER.smartDescription": "Whenever you apply [red]Burn[/red], deal [blue]{Amount}[/blue] damage to ALL enemies.",
+  
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.title": "Power Gauge Next Turn",
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.description": "At the start of your next turn, gain [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+  "KYO-POWER_GAUGE_NEXT_TURN_POWER.smartDescription": "At the start of your next turn, gain [blue]{Amount}[/blue] [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+  
+  "KYO-TSUMIYOMI_POWER.title": "Tsumiyomi",
+  "KYO-TSUMIYOMI_POWER.description": "[red]Burn[/red] deals double damage.",
+  "KYO-TSUMIYOMI_POWER.smartDescription": "For [blue]{Amount}[/blue] {Amount:plural:turn|turns}, [red]Burn[/red] deals double damage."
 }

@@ -42,6 +42,9 @@ public sealed class BurnPower : KyoPower
         {
             decimal damage = Amount - i;
 
+            if (Owner.HasPower<TsumiyomiPower>())
+                damage *= 2m;
+
             damage = Hook.ModifyDamage(
                 Owner.CombatState.RunState,
                 Owner.CombatState,
@@ -78,13 +81,17 @@ public sealed class BurnPower : KyoPower
 
         for (int i = 0; i < iterations; i++)
         {
-            NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(Owner));
-            SfxCmd.Play("event:/sfx/characters/attack_fire");
+            PlayBurnVfx();
+
+            var damage = Amount;
             
+            if (Owner.HasPower<TsumiyomiPower>())
+                damage = Amount * 2;
+                
             await CreatureCmd.Damage(
                 new ThrowingPlayerChoiceContext(),
                 Owner,
-                Amount,
+                damage,
                 ValueProp.Unblockable | ValueProp.Unpowered,
                 null,
                 null);
@@ -100,27 +107,20 @@ public sealed class BurnPower : KyoPower
         }
     }
     
-    // public override decimal ModifyDamageMultiplicative(
-    //     Creature? target,
-    //     decimal amount,
-    //     ValueProp props,
-    //     Creature? dealer,
-    //     CardModel? cardSource,
-    //     CardPlay? cardPlay)
-    // {
-    //     if (target != Owner)
-    //     {
-    //         return 1m;
-    //     }
-    //
-    //     if (cardSource is not TidalWave)
-    //     {
-    //         return 1m;
-    //     }
-    //     
-    //     if (dealer.HasPower<EidolonResonancePower>() || dealer.HasPower<EvokePower>()) 
-    //         return 2.0m;
-    //
-    //     return 1.5m;
-    // }
+    private void PlayBurnVfx()
+    {
+        var room = NCombatRoom.Instance;
+
+        if (room == null)
+            return;
+
+        SfxCmd.Play("event:/sfx/characters/attack_fire");
+
+        var vfx = NGroundFireVfx.Create(Owner);
+
+        if (vfx != null)
+        {
+            room.CombatVfxContainer.AddChildSafely(vfx);
+        }
+    }
 }
