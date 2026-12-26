@@ -1,6 +1,8 @@
 using System.Reflection;
+using BaseLib.Config;
 using Godot;
 using HarmonyLib;
+using Kyo.KyoCode.Extensions;
 using MegaCrit.Sts2.Core.Modding;
 
 namespace Kyo.KyoCode;
@@ -20,5 +22,9 @@ public partial class MainFile : Node
         var assembly = Assembly.GetExecutingAssembly();
         Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(assembly);
         harmony.PatchAll(assembly);
+        
+        ModConfigRegistry.Register(
+            ModId,
+            new KyoConfig());
     }
 }

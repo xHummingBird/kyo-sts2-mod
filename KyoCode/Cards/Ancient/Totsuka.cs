@@ -35,7 +35,7 @@ public class Totsuka : KyoCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(35m, ValueProp.Move)
+        new DamageVar(30m, ValueProp.Move)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

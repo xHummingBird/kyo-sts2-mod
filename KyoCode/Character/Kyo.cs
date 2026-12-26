@@ -32,7 +32,7 @@ public class Kyo : PlaceholderCharacterModel
     private const float PositionTolerance = 2f;
 
     public override Color NameColor => Color;
-    public override CharacterGender Gender => CharacterGender.Neutral;
+    public override CharacterGender Gender => CharacterGender.Masculine;
     public override int StartingHp => 75;
 
     public override IEnumerable<CardModel> StartingDeck =>
@@ -40,11 +40,9 @@ public class Kyo : PlaceholderCharacterModel
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
+        ModelDb.Card<Nanase>(),
         ModelDb.Card<HeavyPunch>(),
         ModelDb.Card<LightPunch>(),
-        ModelDb.Card<Nanase>(),
-        ModelDb.Card<Aragami>(),
-        ModelDb.Card<Konokizu>(),
         ModelDb.Card<DefendKyo>(),
         ModelDb.Card<DefendKyo>(),
         ModelDb.Card<DefendKyo>(),
