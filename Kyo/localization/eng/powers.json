@@ -93,5 +93,9 @@
   
   "KYO-TSUMIYOMI_POWER.title": "Tsumiyomi",
   "KYO-TSUMIYOMI_POWER.description": "[red]Burn[/red] deals double damage.",
-  "KYO-TSUMIYOMI_POWER.smartDescription": "For [blue]{Amount}[/blue] {Amount:plural:turn|turns}, [red]Burn[/red] deals double damage."
+  "KYO-TSUMIYOMI_POWER.smartDescription": "For [blue]{Amount}[/blue] {Amount:plural:turn|turns}, [red]Burn[/red] deals double damage.",
+  
+  "KYO-INVULNERABILITY_STARTUP_POWER.title": "Invulnerability Startup",
+  "KYO-INVULNERABILITY_STARTUP_POWER.description": "Whenever you play an Attack, gain [blue]Block[/blue].",
+  "KYO-INVULNERABILITY_STARTUP_POWER.smartDescription": "Whenever you play an Attack, gain {Amount} [blue]Block[/blue]."
 }

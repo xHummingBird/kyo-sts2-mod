@@ -60,13 +60,13 @@
   "KYO-BACKSTEP.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've played a [gold]Finisher[/gold] or [gold]Follow-Up[/gold] this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
 
   "KYO-SPARK_THE_FLAME.title": "Spark the Flame",
-  "KYO-SPARK_THE_FLAME.description": "Gain {Energy:diff()} [gold]Energy[/gold]. [gold]Exhaust[/gold].",
+  "KYO-SPARK_THE_FLAME.description": "Gain {Energy:energyIcons()}.",
 
   "KYO-WALL_BOUNCE.title": "Wall Bounce",
   "KYO-WALL_BOUNCE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].",
 
   "KYO-RESET.title": "Reset",
-  "KYO-RESET.description": "Gain {Block:diff()} [gold]Block[/gold]. Retain your hand this turn. Next turn, gain {Energy:diff()} [gold]Energy[/gold].",
+  "KYO-RESET.description": "Gain {Block:diff()} [gold]Block[/gold]. Retain your hand this turn. Next turn, gain {Energy:energyIcons()}.",
 
   "KYO-NUE_TSUMI.title": "910 Shiki: Nue Tsumi",
   "KYO-NUE_TSUMI.description": "Gain {Block:diff()} [gold]Block[/gold]. If you've performed a [gold]Combo[/gold] this turn, gain [gold]Block[/gold] another time.",
@@ -145,7 +145,7 @@
   "KYO-SIDESTEP.description": "Gain {Block:diff()} [gold]Block[/gold]. \nNext turn, draw {Cards:diff()} {Cards:plural:card|cards}.",
   
   "KYO-OVERDRIVE.title": "Overdrive",
-  "KYO-OVERDRIVE.description": "Gain {Energy:diff()} {energyPrefix:energyIcons(1)}. \nGain {PowerGauge:diff()} {resourceIcon}.",
+  "KYO-OVERDRIVE.description": "Gain {Energy:energyIcons()}. \nGain {PowerGauge:diff()} {resourceIcon}.",
   
   "KYO-SHIKI_KAI.title": "75 Shiki: Kai",
   "KYO-SHIKI_KAI.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage {HitCount} times. \n20{comboIcon}: This card is free to play.",
@@ -166,7 +166,7 @@
   "KYO-DOKUGAMI.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nTrigger [red]Burn[/red].",
   
   "KYO-MIGIRI_UDACHI.title": "Ge-Shiki: Migiri Udachi",
-  "KYO-MIGIRI_UDACHI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage. \nNext turn, gain {Energy:diff()} {energyPrefix:energyIcons(1)}.",
+  "KYO-MIGIRI_UDACHI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage. \nNext turn, gain {Energy:energyIcons()}.",
   
   "KYO-LIGHT_KICK.title": "Light Kick",
   "KYO-LIGHT_KICK.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nGain {Block:diff()} [gold]Block[/gold].",

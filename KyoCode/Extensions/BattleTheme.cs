@@ -332,7 +332,7 @@ public static class BattleTheme
         StopFanfare();
         StopGameOverMusic();
 
-        StopVanillaMusicOnly();
+        RefreshVanillaMusicStop();
 
         MusicTrack[] pool =
             GetPool(actIndex, roomType);
@@ -687,6 +687,31 @@ public static class BattleTheme
             && RunManager.Instance.NetService != null
             && netId ==
                 RunManager.Instance.NetService.NetId;
+    }
+    
+    public static void RefreshVanillaMusicStop()
+    {
+        var controller = NRunMusicController.Instance;
+
+        if (controller == null)
+            return;
+
+        var proxyField = AccessTools.Field(
+            typeof(NRunMusicController),
+            "_proxy");
+
+        if (proxyField == null)
+            return;
+
+        var proxy =
+            proxyField.GetValue(controller) as Node;
+
+        if (proxy == null)
+            return;
+
+        proxy.Call("stop_music");
+
+        _vanillaMusicMuted = true;
     }
 }
 
