@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://bq476jsjbtg4h"]
 
-[ext_resource type="Script" uid="uid://bfjrirk0r3bsl" path="res://RubyCode/Nodes/RubyNRestSiteCharacter.cs" id="1_nsbi6"]
-[ext_resource type="Texture2D" uid="uid://ecw07bijf5pp" path="res://Ruby/images/spritesheets/shadow.png" id="2_olfrd"]
-[ext_resource type="Texture2D" uid="uid://diiquw0qoxgn7" path="res://Ruby/images/spritesheets/shop.png" id="3_hetnt"]
-[ext_resource type="PackedScene" uid="uid://5fkryglj1k0e" path="res://Ruby/scenes/selection_reticle.tscn" id="5_t27ad"]
+[ext_resource type="Script" uid="uid://bfjrirk0r3bsl" path="res://KyoCode/Nodes/KyoNRestSiteCharacter.cs" id="1_nsbi6"]
+[ext_resource type="Texture2D" uid="uid://tn1p3g4pf2cq" path="res://Kyo/images/spritesheets/shadow.png" id="2_olfrd"]
+[ext_resource type="Texture2D" uid="uid://kokwx0b6nf74" path="res://Kyo/images/spritesheets/rest_merchant.png" id="3_hetnt"]
+[ext_resource type="PackedScene" uid="uid://5fkryglj1k0e" path="res://Kyo/scenes/selection_reticle.tscn" id="5_t27ad"]
 
 [sub_resource type="Animation" id="Animation_ebjc6"]
 length = 0.001
@@ -43,18 +43,19 @@ _data = {
 &"rest_site": SubResource("Animation_xu5ug")
 }
 
-[node name="RikkuRestSite" type="Node2D"]
+[node name="KyoRestSite" type="Node2D"]
 scale = Vector2(1.75, 1.75)
 script = ExtResource("1_nsbi6")
+metadata/_edit_horizontal_guides_ = [240.0, -277.0]
 
 [node name="Shadow" type="Sprite2D" parent="."]
-position = Vector2(109.714294, 117.428566)
+position = Vector2(113.714294, 133.14285)
 scale = Vector2(1.1357144, 1.1214284)
 texture = ExtResource("2_olfrd")
 
 [node name="Visuals" type="Sprite2D" parent="."]
-position = Vector2(98.285706, -13.714287)
-scale = Vector2(-0.55, 0.55)
+position = Vector2(110.85714, -7.4285717)
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("3_hetnt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

@@ -161,7 +161,7 @@ public class Totsuka : KyoCard
                 enemy,
                 "res://Kyo/scenes/vfx.tscn",
                 "hit");
-
+            
             var enemyNode =
                 room.GetCreatureNode(enemy);
 

@@ -87,20 +87,30 @@ public static class BattleTheme
 
     private static readonly MusicTrack[] Act2Normal =
     [
-        new("res://Kyo/music/109 Battle.mp3", 0f),
-        new("res://Kyo/music/211 Blitz Off.mp3", 0f),
-        new("res://Kyo/music/106 Hurry!!.mp3", 0f),
-        new("res://Kyo/music/308 Pursuit.mp3", 0f)
+        new(
+            "res://Kyo/music/1-09. Esaka Continues... (Japan Team).mp3",
+            -8f
+        ),
+        new(
+            "res://Kyo/music/03 esaka (Heroes Team Theme).mp3",
+            -5f
+        )
     ];
 
     private static readonly MusicTrack[] Act3Normal =
     [
-        new("res://Kyo/music/109 Battle.mp3", 0f),
-        new("res://Kyo/music/211 Blitz Off.mp3", 0f),
-        new("res://Kyo/music/106 Hurry!!.mp3", 0f),
-        new("res://Kyo/music/308 Pursuit.mp3", 0f),
-        new("res://Kyo/music/314 Assault.mp3", 0f),
-        new("res://Kyo/music/408 Someday the Dream Will End.mp3", 0f)
+        new(
+            "res://Kyo/music/1-09. Esaka Continues... (Japan Team).mp3",
+            -8f
+        ),
+        new(
+            "res://Kyo/music/03 esaka (Heroes Team Theme).mp3",
+            -5f
+        ),
+        new(
+            "res://Kyo/music/1-20. Good Bye Esaka -Arranged Version- (N.E.S.T.S Kyo Kusanagi).mp3",
+            -8f
+        )
     ];
 
     // ============================================================
@@ -109,21 +119,19 @@ public static class BattleTheme
 
     private static readonly MusicTrack[] Act1Elite =
     [
-        new("res://Kyo/music/106 Hurry!!.mp3", 0f)
+        new("res://Kyo/music/06. Tears (99 Kyo).mp3", 0f)
     ];
 
     private static readonly MusicTrack[] Act2Elite =
     [
-        new("res://Kyo/music/106 Hurry!!.mp3", 0f),
-        new("res://Kyo/music/116 Enemy Attack.mp3", 0f),
-        new("res://Kyo/music/310 Crisis.mp3", 0f)
+        new("res://Kyo/music/06. Tears (99 Kyo).mp3", 0f),
+        new("res://Kyo/music/04 FUNKY ESAKA (Japan Stage).mp3", -5f),
     ];
 
     private static readonly MusicTrack[] Act3Elite =
     [
-        new("res://Kyo/music/106 Hurry!!.mp3", 0f),
-        new("res://Kyo/music/116 Enemy Attack.mp3", 0f),
-        new("res://Kyo/music/310 Crisis.mp3", 0f)
+        new("res://Kyo/music/1-04. Yappari ESAKA (JAPAN TEAM BGM).mp3", -9f),
+        new("res://Kyo/music/04 FUNKY ESAKA (Japan Stage).mp3", -5f)
     ];
 
     // ============================================================
@@ -132,21 +140,17 @@ public static class BattleTheme
 
     private static readonly MusicTrack[] Act1Boss =
     [
-        new("res://Kyo/music/116 Enemy Attack.mp3", 0f),
-        new("res://Kyo/music/310 Crisis.mp3", 0f)
+        new("res://Kyo/music/1-04. Yappari ESAKA (JAPAN TEAM BGM).mp3", -9f),
     ];
 
     private static readonly MusicTrack[] Act2Boss =
     [
-        new("res://Kyo/music/410 Challenge.mp3", 0f),
-        new("res://Kyo/music/415 Seymour Battle.mp3", 0f)
+        new("res://Kyo/music/3-03. Esaka -KOF XI- (Japan Team).mp3", -7f),
     ];
 
     private static readonly MusicTrack[] Act3Boss =
     [
-        new("res://Kyo/music/105b Other World (Alternate 2).mp3", 0f),
-        new("res://Kyo/music/417 Aeon Battle.mp3", 0f),
-        new("res://Kyo/music/418 Decisive Battle.mp3", 0f)
+        new("res://Kyo/music/2-20. New Order -KOF XIV ver.- (Fateful Battle BGM7).mp3", -9f),
     ];
 
     // ============================================================

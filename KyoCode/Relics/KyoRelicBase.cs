@@ -362,6 +362,33 @@ public abstract class KyoRelicBase : KyoRelic
             }
             ComboPlayedThisTurn += successfulCombos;
             ComboPlayedThisCombat += successfulCombos;
+            var headband = Owner.GetRelic<KyosHeadband>();
+
+            if (headband != null)
+            {
+                headband.Flash();
+
+                await CreatureCmd.GainBlock(
+                    Owner.Creature,
+                    5,
+                    ValueProp.Unpowered,
+                    null);
+            }
+            
+            var motorcycleKey = Owner.GetRelic<MotorcycleKey>();
+
+            if (motorcycleKey != null)
+            {
+                motorcycleKey.Flash();
+
+                await PowerCmd.Apply<VigorPower>(
+                    choiceContext,
+                    creature,
+                    3,
+                    creature,
+                    null);
+            }
+
 
             int leadGuitarist =
                 creature.GetPowerAmount<LeadGuitaristPower>();

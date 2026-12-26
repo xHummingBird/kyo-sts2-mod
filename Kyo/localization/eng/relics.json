@@ -1,9 +1,41 @@
 {
-  "KYO-KYOS_GLOVES.flavor": "",
+  "KYO-KYOS_GLOVES.flavor": "They've survived countless battles, but never a day of studying.",
   "KYO-KYOS_GLOVES.title": "Kyo's Gloves",
   "KYO-KYOS_GLOVES.description": "At the start of combat, gain 2 [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
-
-  "KYO-KUSANAGI_EMBLEM.description": "Deal [blue]25%[/gold] additional damage to enemies with [red]Burn[/red]. ",
+  
+  "KYO-KUSANAGI_EMBLEM.description": "Deal [blue]25%[/blue] additional damage to enemies with [red]Burn[/red]. ",
   "KYO-KUSANAGI_EMBLEM.flavor": "Emblem of the Kusanagi clan.",
-  "KYO-KUSANAGI_EMBLEM.title": "Kusanagi Emblem"
+  "KYO-KUSANAGI_EMBLEM.title": "Kusanagi Emblem",
+  
+  "KYO-KUSANAGI_SWORD.flavor": "The legendary sword of the Kusanagi clan.",
+  "KYO-KUSANAGI_SWORD.title": "Kusanagi Sword",
+  "KYO-KUSANAGI_SWORD.description": "At the start of combat, gain 5 [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+  
+  "KYO-YATA_MIRROR.flavor": "One of the Three Sacred Treasures.",
+  "KYO-YATA_MIRROR.title": "Yata Mirror",
+  "KYO-YATA_MIRROR.description": "At the start of combat, apply 4 [red]Burn[/red] to ALL enemies.",
+  
+  "KYO-SCHOOL_UNIFORM.flavor": "Kyo's old school uniform.",
+  "KYO-SCHOOL_UNIFORM.title": "School Uniform",
+  "KYO-SCHOOL_UNIFORM.description": "At the start of combat, gain 10 [gold]Combo[/gold].",
+  
+  "KYO-RED_STRATOCASTER.flavor": "A crimson guitar that burns with the spirit of rock.",
+  "KYO-RED_STRATOCASTER.title": "Red Stratocaster",
+  "KYO-RED_STRATOCASTER.description": "The first time you spend [img]res://Kyo/images/charui/power_gauge_text.png[/img] each turn, gain 1 [red]Strength[/red].",
+  
+  "KYO-KYOS_HEADBAND.flavor": "A reminder of the battles that shaped him.",
+  "KYO-KYOS_HEADBAND.title": "Kyo's Headband",
+  "KYO-KYOS_HEADBAND.description": "Whenever you perform a [gold]Combo[/gold], gain 5 [blue]Block[/blue].",
+  
+  "KYO-CLONE_DNA_SAMPLE.flavor": "A remnant of the NESTS cloning experiments.",
+  "KYO-CLONE_DNA_SAMPLE.title": "Clone DNA Sample",
+  "KYO-CLONE_DNA_SAMPLE.description": "Whenever you apply [red]Burn[/red], apply 1 additional [red]Burn[/red].",
+  
+  "KYO-YASAKANI_JEWEL.flavor": "One of the Three Sacred Treasures, bound to the fate of the Yasakani clan.",
+  "KYO-YASAKANI_JEWEL.title": "Yasakani Jewel",
+  "KYO-YASAKANI_JEWEL.description": "At the start of combat, add a random [gold]Starter[/gold] to your hand. It is free to play this turn.",
+  
+  "KYO-MOTORCYCLE_KEY.flavor": "The key to Kyo's beloved motorcycle.",
+  "KYO-MOTORCYCLE_KEY.title": "Motorcycle Key",
+  "KYO-MOTORCYCLE_KEY.description": "Whenever you perform a [gold]Combo[/gold], gain {VigorPower:diff()} [red]Vigor[/red]."
 }

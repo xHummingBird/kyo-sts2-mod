@@ -108,17 +108,22 @@ public class Kyo : PlaceholderCharacterModel
     public override string CustomMapMarkerPath =>
         "map_marker_kyo.png".CharacterUiPath();
     
-    // public override string CustomRestSiteAnimPath =>
-    //     "res://Kyo/scenes/kyo_rest_site.tscn";
+    public override string CustomRestSiteAnimPath =>
+        "res://Kyo/scenes/kyo_rest_site.tscn";
 
     public override string CustomCharacterSelectBg =>
         "res://Kyo/images/charui/char_selection_bg_kyo.tscn";
 
-    // public override string CustomMerchantAnimPath =>
-    //     "res://Kyo/scenes/kyo_merchant.tscn";
+    public override string CustomMerchantAnimPath =>
+        "res://Kyo/scenes/kyo_merchant.tscn";
 
     public override string CharacterSelectSfx =>
         "res://Kyo/sounds/victory_3.ogg";
+    
+    public override string? CustomArmPointingTexturePath => "hand_kyo_point.png".CharacterUiPath();
+    public override string? CustomArmRockTexturePath => "hand_kyo_rock.png".CharacterUiPath();
+    public override string? CustomArmPaperTexturePath => "hand_kyo_paper.png".CharacterUiPath();
+    public override string? CustomArmScissorsTexturePath => "hand_kyo_scissor.png".CharacterUiPath();
 
 
     // =========================================================

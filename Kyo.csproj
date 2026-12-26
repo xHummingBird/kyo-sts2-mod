@@ -92,6 +92,13 @@
         <GodotResourceFiles Include="Kyo/**"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Content Include="KyoCode\Nodes\NKyo.cs.uid" />
+      <Content Include="KyoCode\Nodes\KyoNMerchantCharacter.cs.uid" />
+      <Content Include="KyoCode\Nodes\KyoNRestSiteCharacter.cs.uid" />
+      <Content Include="KyoCode\Nodes\KyoNSelectionReticle.cs.uid" />
+    </ItemGroup>
+
     <Target Name="GodotPublish" AfterTargets="Publish" Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'" Inputs="@(GodotResourceFiles)" Outputs="$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck">
         <Message Text="Exporting Godot .pck to mods folder" Importance="high"/>
         <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;BasicExport&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;"

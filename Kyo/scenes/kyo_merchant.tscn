@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://6d8u4vco08ol"]
 
-[ext_resource type="Script" uid="uid://pheg6jd0hmcd" path="res://RubyCode/Nodes/RubyNMerchantCharacter.cs" id="1_s1ocr"]
-[ext_resource type="Texture2D" uid="uid://ecw07bijf5pp" path="res://Ruby/images/spritesheets/shadow.png" id="2_8umlt"]
-[ext_resource type="Texture2D" uid="uid://diiquw0qoxgn7" path="res://Ruby/images/spritesheets/shop.png" id="2_gqyvu"]
+[ext_resource type="Script" uid="uid://pheg6jd0hmcd" path="res://KyoCode/Nodes/KyoNMerchantCharacter.cs" id="1_s1ocr"]
+[ext_resource type="Texture2D" uid="uid://tn1p3g4pf2cq" path="res://Kyo/images/spritesheets/shadow.png" id="2_8umlt"]
+[ext_resource type="Texture2D" uid="uid://kokwx0b6nf74" path="res://Kyo/images/spritesheets/rest_merchant.png" id="2_gqyvu"]
 
 [sub_resource type="Animation" id="Animation_ebjc6"]
 length = 0.001
@@ -33,7 +33,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_xu5ug"]
 resource_name = "merchant"
-length = 0.8
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -66,7 +66,7 @@ _data = {
 &"merchant": SubResource("Animation_xu5ug")
 }
 
-[node name="RubyMerchant" type="Node2D"]
+[node name="KyoMerchant" type="Node2D"]
 script = ExtResource("1_s1ocr")
 metadata/_edit_horizontal_guides_ = [-254.0, 95.0, -356.0, 140.0]
 
@@ -77,8 +77,8 @@ scale = Vector2(2.1074963, -1.7833107)
 texture = ExtResource("2_8umlt")
 
 [node name="Visuals" type="Sprite2D" parent="."]
-position = Vector2(-35, -167)
-scale = Vector2(-1, 1)
+position = Vector2(-11, -174)
+scale = Vector2(2, 2)
 texture = ExtResource("2_gqyvu")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
