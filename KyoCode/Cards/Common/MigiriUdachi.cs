@@ -60,7 +60,7 @@ public class MigiriUdachi : KyoCard, IFinisher
             // ANIMATION
             kyo.PlayAnimation(
                 creature,
-                "migiri_ugachi");
+                "migiri_udachi");
 
             // BODY GA / RANDOM PHRASE
             var relic = Owner.Relics
