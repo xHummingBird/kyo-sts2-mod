@@ -13,25 +13,5 @@ public class ScionOfTheSunPower : KyoPower
 
     public override PowerStackType StackType =>
         PowerStackType.Counter;
-
-    public override decimal ModifyDamageMultiplicative(
-        Creature? target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (target == null ||
-            !target.HasPower<BurnPower>())
-            return 1m;
-
-        if (dealer != Owner)
-            return 1m;
-
-        if (!props.IsPoweredAttack())
-            return 1m;
-
-        return 1m + Amount/100m;
-    }
+    
 }

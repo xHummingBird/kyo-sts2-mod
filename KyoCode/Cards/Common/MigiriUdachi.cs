@@ -16,9 +16,9 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Cards.Common;
 
-public class MigiriUgachi : KyoCard, IFinisher
+public class MigiriUdachi : KyoCard, IFinisher
 {
-    public MigiriUgachi() : base(
+    public MigiriUdachi() : base(
         1,
         CardType.Attack,
         CardRarity.Common,

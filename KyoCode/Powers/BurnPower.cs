@@ -1,4 +1,7 @@
 ﻿using Godot;
+using Kyo.KyoCode.Cards.Ancient;
+using Kyo.KyoCode.Cards.Rare;
+using Kyo.KyoCode.Relics;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -122,5 +125,44 @@ public sealed class BurnPower : KyoPower
         {
             room.CombatVfxContainer.AddChildSafely(vfx);
         }
+    }
+    
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (target != Owner || Amount <= 0)
+            return 1m;
+
+        decimal bonus = 0m;
+
+        // YAMIBARAI: +50%
+        if (cardSource is Yamibarai)
+            bonus += 0.5m;
+
+        // TOTSUKA: +100%
+        if (cardSource is Totsuka)
+            bonus += 1m;
+
+        // SCION OF THE SUN + KUSANAGI EMBLEM
+        if (dealer != null && props.IsPoweredAttack())
+        {
+            int scionAmount =
+                dealer.GetPowerAmount<ScionOfTheSunPower>();
+
+            if (scionAmount > 0)
+                bonus += scionAmount / 100m;
+
+            if (dealer.Player.GetRelic<KusanagiEmblem>() != null)
+            {
+                bonus += 0.25m;
+            }
+        }
+
+        return 1m + bonus;
     }
 }

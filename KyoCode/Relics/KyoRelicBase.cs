@@ -102,8 +102,8 @@ public abstract class KyoRelicBase : KyoRelic
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (cardPlay.Card is not HeavyKick ||
-            dealer != Owner.Creature)
+        if (dealer != Owner.Creature ||
+            cardSource is not HeavyKick)
         {
             return 1m;
         }

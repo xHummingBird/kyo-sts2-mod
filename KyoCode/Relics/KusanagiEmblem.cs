@@ -1,6 +1,8 @@
-﻿namespace Kyo.KyoCode.Relics;
+﻿using MegaCrit.Sts2.Core.Entities.Relics;
 
-public class KusanagiEmblem
+namespace Kyo.KyoCode.Relics;
+
+public class KusanagiEmblem : KyoRelic
 {
-    
+    public override RelicRarity Rarity => RelicRarity.Rare;
 }

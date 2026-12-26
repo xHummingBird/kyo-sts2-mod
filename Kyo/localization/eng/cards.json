@@ -35,7 +35,7 @@
   "KYO-PROJECTILE_REFLECT.title": "Projectile Reflect",
   "KYO-PROJECTILE_REFLECT.description": "Gain {Block:diff()} [gold]Block[/gold]. This turn, gain {ThornsPower:diff()} [gold]Thorns[/gold].",
 
-  "KYO-HYPER_DRIVE.title": "HyperDrive",
+  "KYO-HYPER_DRIVE.title": "Hyperdrive",
   "KYO-HYPER_DRIVE.description": "All your attacks are free this turn. Lose all [gold]Power gauge[/gold] at the end of the turn.",
 
   "KYO-FIGHTING_SPIRIT.description": "At the start of your turn, gain {FightingSpiritPower:diff()} [gold]Vigor[/gold].",
@@ -74,7 +74,7 @@
   "KYO-IGNITE.title": "Ignite",
   "KYO-IGNITE.description": "Apply {BurnPower:diff()} [gold]Burn[/gold].",
 
-  "KYO-CROSS_UP_FEINT.title": "Cross-Up Feint",
+  "KYO-CROSS_UP_FEINT.title": "Your Body Is WEAK!",
   "KYO-CROSS_UP_FEINT.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {WeakPower:diff()} [gold]Weak[/gold].",
 
   "KYO-COCKY_TAUNT.title": "Cocky Taunt",
@@ -89,10 +89,10 @@
   "KYO-KUSANAGI_STYLE.title": "Kusanagi Style",
   "KYO-KUSANAGI_STYLE.description": "At the start of your turn, gain 1 {resourceIcon}.",
 
-  "KYO-URA_SHIKI_MASTERY.title": "Ura Shiki Mastery",
+  "KYO-URA_SHIKI_MASTERY.title": "Ura-Shiki Mastery",
   "KYO-URA_SHIKI_MASTERY.description": "At the start of your turn, add a random [gold]Follow-Up[/gold] or [gold]Finisher[/gold] card to your [gold]Hand[/gold].\nIt gains [gold]Exhaust[/gold].",
 
-  "KYO-GE_SHIKI_TECHNIQUE.title": "Ge-shiki Technique",
+  "KYO-GE_SHIKI_TECHNIQUE.title": "Ge-Shiki Technique",
   "KYO-GE_SHIKI_TECHNIQUE.description": "The first time you perform a [gold]Combo[/gold] each turn, gain 1 {energyPrefix:energyIcons(1)}.",
   
   "KYO-BLAZING_MOMENTUM.title": "Blazing Momentum",
@@ -122,7 +122,7 @@
   "KYO-KINDLE.title": "Kindle",
   "KYO-KINDLE.description": "Next turn, gain {energyPrefix:energyIcons(1)} and {PowerGaugeNextTurnPower:diff()} {resourceIcon}.",
 
-  "KYO-SAFE_JUMP.title": "Safe Jump",
+  "KYO-SAFE_JUMP.title": "Rivalry",
   "KYO-SAFE_JUMP.description": "Draw {Cards:diff()} {Cards:plural:card|cards}.\nGain {PowerGauge:diff()} {resourceIcon}.",
 
   "KYO-GUITAR_SOLO.title": "Guitar Solo",
@@ -165,8 +165,8 @@
   "KYO-DOKUGAMI.title": "115 Shiki: Dokugami",
   "KYO-DOKUGAMI.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nTrigger [red]Burn[/red].",
   
-  "KYO-MIGIRI_UGACHI.title": "Migiri Ugachi",
-  "KYO-MIGIRI_UGACHI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage. \nNext turn, gain {Energy:diff()} {energyPrefix:energyIcons(1)}.",
+  "KYO-MIGIRI_UDACHI.title": "Ge-Shiki: Migiri Udachi",
+  "KYO-MIGIRI_UDACHI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage. \nNext turn, gain {Energy:diff()} {energyPrefix:energyIcons(1)}.",
   
   "KYO-LIGHT_KICK.title": "Light Kick",
   "KYO-LIGHT_KICK.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nGain {Block:diff()} [gold]Block[/gold].",
@@ -174,7 +174,7 @@
   "KYO-HEAVY_KICK.title": "Heavy Kick",
   "KYO-HEAVY_KICK.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage. \n25{comboIcon}: Deal double damage.",
   
-  "KYO-NARAKU_OTOSHI.title": "Naraku Otoshi",
+  "KYO-NARAKU_OTOSHI.title": "Ge-Shiki: Naraku Otoshi",
   "KYO-NARAKU_OTOSHI.description": "Deal {Damage:diff()} damage. \nThis card costs 0 {energyPrefix:energyIcons(1)} if you've performed a [gold]Combo[/gold] this turn.",
   
   "KYO-HIKIGANE.title": "427 Shiki: Hikigane",
@@ -183,21 +183,36 @@
   "KYO-TSUMIYOMI.title": "401 Shiki: Tsumiyomi",
   "KYO-TSUMIYOMI.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage. \n20{comboIcon}: For {TsumiyomiPower:diff()} turns, [red]Burn[/red] deals double damage on the enemy.",
 
-  "KYO-GOUFU_YOU.title": "Ge-Shiki: Goufu You",
+  "KYO-GOUFU_YOU.title": "Ge-Shiki: Goufu-You",
   "KYO-GOUFU_YOU.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage. \nReduce this card's cost to 0 {energyPrefix:energyIcons(1)}.",
   
   "KYO-SHIKI.title": "88 Shiki",
   "KYO-SHIKI.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nGain {VigorPower:diff()} [gold]Vigor[/gold].",
   
-  "KYO-ANVIL_SLAM.title": "Anvil Slam",
+  "KYO-ANVIL_SLAM.title": "Hatsugane",
   "KYO-ANVIL_SLAM.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage.\nYour next Attack costs 0.",
   
-  "KYO-BLOWBACK_ATTACK.title": "Blowback Attack",
+  "KYO-BLOWBACK_ATTACK.title": "Ge-Shiki: Hourin-You",
   "KYO-BLOWBACK_ATTACK.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage.\n10{comboIcon}: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   
   "KYO-KOTOTSUKI_YO.title": "212 Shiki: Kototsuki-You",
   "KYO-KOTOTSUKI_YO.description": "Deal {Damage:diff()} damage {HitCount} times.\nApply {BurnPower:diff()} [red]Burn[/red].",
   
   "KYO-OROCHINAGI.title": "Ura 108 Shiki: Orochinagi",
-  "KYO-OROCHINAGI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\nTrigger [red]Burn[/red] on ALL enemies."
+  "KYO-OROCHINAGI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\nTrigger [red]Burn[/red] on ALL enemies.",
+  
+  "KYO-YAMIBARAI.title": "108 Shiki: Yami Barai",
+  "KYO-YAMIBARAI.description": "Deal {Damage:diff()} damage.\nIf the enemy has [red]Burn[/red], deal 50% more damage.",
+
+  "KYO-OBORO.title": "101 Shiki: Oboro Guruma",
+  "KYO-OBORO.description": "Deal {Damage:diff()} damage {HitCount} times.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  
+  "KYO-ISSETSU_SEOI_NAGE.title": "Issetsu Seoi Nage",
+  "KYO-ISSETSU_SEOI_NAGE.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold].",
+  
+  "KYO-MU_SHIKI.title": "Ougi: Mu Shiki",
+  "KYO-MU_SHIKI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nApply {BurnPower:diff()} [red]Burn[/red] to ALL enemies.",
+  
+  "KYO-TOTSUKA.title": "Totsuka",
+  "KYO-TOTSUKA.description": "Deal {Damage:diff()} damage to ALL enemies.\nEnemies with [red]Burn[/red] take double damage."
 }

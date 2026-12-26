@@ -1,5 +1,9 @@
 {
   "KYO-KYOS_GLOVES.flavor": "",
   "KYO-KYOS_GLOVES.title": "Kyo's Gloves",
-  "KYO-KYOS_GLOVES.description": "At the start of combat, gain 2 [img]res://Kyo/images/charui/power_gauge_text.png[/img]."
+  "KYO-KYOS_GLOVES.description": "At the start of combat, gain 2 [img]res://Kyo/images/charui/power_gauge_text.png[/img].",
+
+  "KYO-KUSANAGI_EMBLEM.description": "Deal [blue]25%[/gold] additional damage to enemies with [red]Burn[/red]. ",
+  "KYO-KUSANAGI_EMBLEM.flavor": "Emblem of the Kusanagi clan.",
+  "KYO-KUSANAGI_EMBLEM.title": "Kusanagi Emblem"
 }
