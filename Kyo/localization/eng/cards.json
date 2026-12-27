@@ -213,6 +213,18 @@
   "KYO-MU_SHIKI.title": "Ougi: Mu Shiki",
   "KYO-MU_SHIKI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nApply {BurnPower:diff()} [red]Burn[/red] to ALL enemies.",
   
-  "KYO-TOTSUKA.title": "Totsuka",
-  "KYO-TOTSUKA.description": "Deal {Damage:diff()} damage to ALL enemies.\nEnemies with [red]Burn[/red] take double damage."
+  "KYO-TOTSUKA.title": "Hi-Ougi: Totsuka",
+  "KYO-TOTSUKA.description": "Deal {Damage:diff()} damage to ALL enemies.\nEnemies with [red]Burn[/red] take double damage.",
+  
+  "KYO-COMBO_BBBA.title": "B > B > B > ↓ ↘ → A",
+  "KYO-COMBO_BBBA.description": "Deal {Damage:diff()} damage {HitCount} times.\nYour next Skill costs 0 {energyPrefix:energyIcons(1)}.",
+  
+  "KYO-ONIYAKI.title": "100 Shiki: Oniyaki",
+  "KYO-ONIYAKI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nIf the enemy has [red]Burn[/red], hit 1 additional time.",
+  
+  "KYO-HYPERDRIVE_COMBO.title": "Hyperdrive Combo",
+  "KYO-HYPERDRIVE_COMBO.description": "Deal {Damage:diff()} damage {HitCount} times.\nCosts 1 less {energyPrefix:energyIcons(1)} for each card played this turn.",
+  
+  "KYO-AME_NO_MURAKUMO.title": "Ame No Murakumo",
+  "KYO-AME_NO_MURAKUMO.description": "Deal {ExtraDamage:diff()} X damage to ALL enemies.\nApply {BurnPower:diff()} X [red]Burn[/red] to ALL enemies.{InCombat:show:\n(Deals {CalculatedDamage:diff()} damage and applies {CalculatedBurn:diff()} [red]Burn[/red].)|}"
 }
