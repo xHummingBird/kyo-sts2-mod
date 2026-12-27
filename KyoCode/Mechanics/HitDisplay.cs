@@ -17,9 +17,9 @@ public partial class HitDisplay : Control
     private Control? _hitDisplay;
     private Player? _player;
 
-    private readonly Sprite2D?[] _bars = new Sprite2D?[10];
-    private readonly Tween?[] _barTweens = new Tween?[10];
-    private readonly Vector2[] _barOriginalScales = new Vector2[10];
+    private readonly Sprite2D?[] _bars = new Sprite2D?[5];
+    private readonly Tween?[] _barTweens = new Tween?[5];
+    private readonly Vector2[] _barOriginalScales = new Vector2[5];
 
     private int _lastCombo = -1;
     private bool _exiting;
@@ -29,7 +29,7 @@ public partial class HitDisplay : Control
 
     // Adjust this to reposition the entire HitDisplay.
     private static readonly Vector2 DisplayPosition =
-        new Vector2(-25f, -90f);
+        new Vector2(-26f, -110f);
 
     // =============================================================
     // INITIALIZATION
@@ -148,7 +148,7 @@ public partial class HitDisplay : Control
         // GET BAR NODES
         // =========================================================
 
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 5; i++)
         {
             string barName = $"bar{i + 1}";
 
@@ -229,7 +229,7 @@ public partial class HitDisplay : Control
         if (combo <= 0)
             return 0;
 
-        return ((combo - 1) % 10) + 1;
+        return ((combo - 1) % 5) + 1;
     }
 
     private void UpdateBars(int combo)

@@ -118,7 +118,7 @@ public partial class ComboDisplay : Control
         _comboDisplay.SetAnchorsPreset(LayoutPreset.TopLeft);
 
         _comboDisplay.Position =
-            new Vector2(2f, -125f);
+            new Vector2(2f, -145f);
 
         _comboDisplay.Size =
             new Vector2(120f, 40f);
@@ -324,7 +324,7 @@ public partial class ComboDisplay : Control
 
         tip.GlobalPosition =
             GlobalPosition +
-            new Vector2(-75f, -450f);
+            new Vector2(-75f, -550f);
 
         tip.MouseFilter =
             MouseFilterEnum.Ignore;

@@ -19,17 +19,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Cards.Uncommon;
 
-public class ComboBbba : KyoCard
+public class ComboBbba() : KyoCard(
+    2,
+    CardType.Attack,
+    CardRarity.Uncommon,
+    TargetType.AnyEnemy)
 {
-    public ComboBbba() : base(
-        2,
-        CardType.Attack,
-        CardRarity.Uncommon,
-        TargetType.AnyEnemy)
-    {
-        CustomResources<PowerGauge>.SetCanonicalCost(this, 4);
-    }
-
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(3m, ValueProp.Move),

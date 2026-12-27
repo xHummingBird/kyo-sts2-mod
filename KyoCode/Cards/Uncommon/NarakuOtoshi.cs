@@ -58,7 +58,7 @@ public class NarakuOtoshi() : KyoCard(
 
             kyo.PlayAnimation(
                 creature,
-                "naraku_otoshi",
+                "naraku",
                 forceRestart: true);
 
             var relic = Relic;
