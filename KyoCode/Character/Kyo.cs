@@ -369,6 +369,7 @@ public class Kyo : PlaceholderCharacterModel
         bool isWithinRange =
             currentDistance <= distance;
 
+        // SKIP DASH IF ALREADY IN RANGE
         if (!forceMove &&
             isWithinRange &&
             !needsSideCorrection)
@@ -394,6 +395,12 @@ public class Kyo : PlaceholderCharacterModel
             targetNode.GlobalPosition +
             offsetDir * distance;
 
+        // SHORT-DISTANCE DASH: 100MS WITHIN 300 PIXELS
+        float actualDuration =
+            currentDistance < 300f
+                ? 0.1f
+                : durationSeconds;
+
         PlayAnimation(
             player,
             overrideAnim ?? "dash");
@@ -404,7 +411,7 @@ public class Kyo : PlaceholderCharacterModel
                 node,
                 "global_position",
                 targetPos,
-                durationSeconds)
+                actualDuration)
             .SetTrans(Tween.TransitionType.Quad)
             .SetEase(Tween.EaseType.Out);
 
