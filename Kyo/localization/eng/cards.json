@@ -226,5 +226,5 @@
   "KYO-HYPERDRIVE_COMBO.description": "Deal {Damage:diff()} damage {HitCount} times.\nCosts 1 less {energyPrefix:energyIcons(1)} for each card played this turn.",
   
   "KYO-AME_NO_MURAKUMO.title": "Ame No Murakumo",
-  "KYO-AME_NO_MURAKUMO.description": "Deal {ExtraDamage:diff()} X damage to ALL enemies.\nApply {BurnPower:diff()} X [red]Burn[/red] to ALL enemies.{InCombat:show:\n(Deals {CalculatedDamage:diff()} damage and applies {CalculatedBurn:diff()} [red]Burn[/red].)|}"
+  "KYO-AME_NO_MURAKUMO.description": "Deal {ExtraDamage:diff()} X damage to ALL enemies.\nApply {BurnPower:diff()} X [red]Burn[/red] to ALL enemies.{InCombat:\n(Deals {CalculatedDamage:diff()} damage and applies {CalculatedBurn:diff()} [red]Burn[/red])|}"
 }

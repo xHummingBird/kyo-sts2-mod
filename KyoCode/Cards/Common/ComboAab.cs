@@ -115,7 +115,7 @@ public class ComboAab() : KyoCard(
                             await WaitUntil(timer, 900);
 
                             SfxCmd.Play(
-                                "res://Kyo/sfx/punch_hit_3.ogg",
+                                "res://Kyo/sfx/punch_hit_1.ogg",
                                 0.8f);
                             break;
                     }
