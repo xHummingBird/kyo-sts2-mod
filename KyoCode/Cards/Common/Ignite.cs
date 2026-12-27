@@ -1,11 +1,16 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using BaseLib.Utils;
+using Kyo.KyoCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using Kyo.KyoCode.Cards;
-using Kyo.KyoCode.Powers;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace Kyo.KyoCode.Cards.Common;
 
@@ -13,8 +18,7 @@ public class Ignite() : KyoCard(
     1,
     CardType.Skill,
     CardRarity.Common,
-    TargetType.AnyEnemy
-)
+    TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -26,10 +30,34 @@ public class Ignite() : KyoCard(
         HoverTipFactory.FromPower<BurnPower>()
     ];
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
     {
-        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        ArgumentNullException.ThrowIfNull(
+            cardPlay.Target,
+            nameof(cardPlay.Target));
 
+        // VANILLA STS2 FIRE SFX
+        SfxCmd.Play(
+            "event:/sfx/characters/attack_fire");
+
+        // VANILLA STS2 FIRE VFX
+        var room = NCombatRoom.Instance;
+
+        if (room != null)
+        {
+            var vfx =
+                NGroundFireVfx.Create(cardPlay.Target);
+
+            if (vfx != null)
+            {
+                room.CombatVfxContainer
+                    .AddChildSafely(vfx);
+            }
+        }
+
+        // APPLY BURN
         await PowerCmd.Apply<BurnPower>(
             choiceContext,
             cardPlay.Target,
