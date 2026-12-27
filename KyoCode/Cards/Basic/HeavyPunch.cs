@@ -18,7 +18,7 @@ public class HeavyPunch() : KyoCard(
     CardRarity.Basic,
     TargetType.AnyEnemy), IFollowUp
 {
-    protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.MeetsComboRequirement(this, 10);
+    protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.MeetsComboRequirement(this, 5);
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -34,7 +34,7 @@ public class HeavyPunch() : KyoCard(
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        bool enhanced = KyoEnhancementManager.MeetsComboRequirement(this, 10);
+        bool enhanced = KyoEnhancementManager.MeetsComboRequirement(this, 5);
         var ownerCreature = Owner?.Creature;
         if (ownerCreature != null && Owner?.Character is Character.Kyo kyo)
         {

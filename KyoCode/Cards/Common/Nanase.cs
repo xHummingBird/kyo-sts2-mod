@@ -1,6 +1,5 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils;
-using Kyo.KyoCode.Cards;
 using Kyo.KyoCode.Extensions;
 using Kyo.KyoCode.Mechanics;
 using Kyo.KyoCode.Relics;
@@ -9,16 +8,17 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Kyo.KyoCode.Cards.Basic;
+namespace Kyo.KyoCode.Cards.Common;
 
 public class Nanase : KyoCard, IFinisher
 {
     public Nanase() : base(
         1,
         CardType.Attack,
-        CardRarity.Basic,
+        CardRarity.Common,
         TargetType.AnyEnemy)
     {
         CustomResources<PowerGauge>.SetCanonicalCost(this, 2);
@@ -29,9 +29,13 @@ public class Nanase : KyoCard, IFinisher
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         KyoStaticHoverTips.ComboFinisher,
+        HoverTipFactory.FromPower<WeakPower>()
     ];
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(13, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DamageVar(13, ValueProp.Move),
+        new PowerVar<WeakPower>(2)
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
@@ -60,10 +64,12 @@ public class Nanase : KyoCard, IFinisher
         await CommonActions.CardAttack(this, play)
             .WithHitFx(null)
             .Execute(choiceContext);
+        await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars.Weak.BaseValue, Owner.Creature, this);
         
     }
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4m);
+        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Weak.UpgradeValueBy(1);
     }
 }

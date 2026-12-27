@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Cards.Common;
@@ -24,7 +25,7 @@ public class HeavyKick() : KyoCard(
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(9m, ValueProp.Move)
+        new DamageVar(12m, ValueProp.Move)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -39,7 +40,7 @@ public class HeavyKick() : KyoCard(
             .FirstOrDefault();
 
     protected override bool ShouldGlowGoldInternal =>
-        Relic?.StoredCombo >= 25 ||
+        Relic?.StoredCombo >= 10 ||
         Owner.Creature.HasPower<ComboStarterPower>();
 
     protected override async Task OnPlay(
@@ -94,6 +95,14 @@ public class HeavyKick() : KyoCard(
             await CommonActions.CardAttack(this, play)
                 .Execute(choiceContext);
         }
+        if ( Relic?.StoredCombo >= 10 ||
+             Owner.Creature.HasPower<ComboStarterPower>())
+            await PowerCmd.Apply<EnergyNextTurnPower>(
+                choiceContext,
+                creature,
+                2,
+                creature,
+                this);
     }
 
     protected override void OnUpgrade()

@@ -22,7 +22,7 @@ public class Tsumiyomi() : KyoCard(
     TargetType.AnyEnemy), IFollowUp
 {
     protected override bool ShouldGlowGoldInternal =>
-        KyoEnhancementManager.MeetsComboRequirement(this, 20);
+        KyoEnhancementManager.MeetsComboRequirement(this, 10);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -44,7 +44,7 @@ public class Tsumiyomi() : KyoCard(
         bool enhanced =
             KyoEnhancementManager.MeetsComboRequirement(
                 this,
-                20);
+                10);
 
         var creature = Owner.Creature;
 

@@ -24,13 +24,15 @@ public class IssetsuSeoiNage() : KyoCard(
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(12m, ValueProp.Move),
-        new PowerVar<WeakPower>(1)
+        new DamageVar(10m, ValueProp.Move),
+        new PowerVar<WeakPower>(1),
+        new PowerVar<VulnerablePower>(1)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<WeakPower>()
+        HoverTipFactory.FromPower<WeakPower>(),
+        HoverTipFactory.FromPower<VulnerablePower>()
     ];
 
     protected override async Task OnPlay(
@@ -114,9 +116,15 @@ public class IssetsuSeoiNage() : KyoCard(
                 await PowerCmd.Apply<WeakPower>(
                     choiceContext,
                     play.Target,
-                    DynamicVars["WeakPower"].BaseValue,
+                    DynamicVars.Weak.BaseValue,
                     creature,
                     this);
+                await PowerCmd.Apply<VulnerablePower>(
+                    choiceContext,
+                    play.Target,
+                    DynamicVars.Vulnerable.BaseValue,
+                    creature, this
+                );
             }
         }
     }
@@ -135,6 +143,5 @@ public class IssetsuSeoiNage() : KyoCard(
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
-        DynamicVars["WeakPower"].UpgradeValueBy(1);
     }
 }

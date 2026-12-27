@@ -35,7 +35,7 @@ public abstract class KyoRelicBase : KyoRelic
     
     protected virtual int StartingPowerGauge => 2;
 
-    protected virtual int ComboPerPowerGauge => 10;
+    protected virtual int ComboPerPowerGauge => 5;
 
     public override bool ShowCounter =>
     CombatManager.Instance.IsInProgress;
@@ -92,30 +92,6 @@ public abstract class KyoRelicBase : KyoRelic
 
         modifiedCost = 0;
         return true;
-    }
-    
-    public override decimal ModifyDamageMultiplicative(
-        Creature? target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (dealer != Owner.Creature ||
-            cardSource is not HeavyKick)
-        {
-            return 1m;
-        }
-
-        bool hasEnoughCombo = StoredCombo >= 25;
-
-        bool hasComboStarter =
-            Owner.Creature.HasPower<ComboStarterPower>();
-
-        return hasEnoughCombo || hasComboStarter
-            ? 2m
-            : 1m;
     }
     
     public override Task BeforeCombatStart()

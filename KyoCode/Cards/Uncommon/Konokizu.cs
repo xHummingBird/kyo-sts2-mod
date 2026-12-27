@@ -18,7 +18,7 @@ public class Konokizu() : KyoCard(
     CardRarity.Uncommon,
     TargetType.AnyEnemy), IFollowUp
 {
-    protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.MeetsComboRequirement(this, 20);
+    protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.MeetsComboRequirement(this, 10);
     
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

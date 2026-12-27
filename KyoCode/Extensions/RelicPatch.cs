@@ -26,7 +26,7 @@ internal static class KyoArchaicToothTranscendencePatch
     [HarmonyPostfix]
     private static void Postfix(ref Dictionary<ModelId, CardModel> __result)
     {
-        __result[ModelDb.Card<Nanase>().Id] = ModelDb.Card<MuShiki>();
+        __result[ModelDb.Card<MigiriUdachi>().Id] = ModelDb.Card<MuShiki>();
     }
 }
 

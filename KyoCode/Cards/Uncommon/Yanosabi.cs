@@ -40,7 +40,7 @@ public class Yanosabi() : KyoCard(
             .FirstOrDefault();
 
     private bool CanApplyBurn =>
-        Relic?.StoredCombo >= 20 ||
+        Relic?.StoredCombo >= 10 ||
         Owner.Creature.HasPower<ComboStarterPower>();
 
     protected override bool ShouldGlowGoldInternal =>

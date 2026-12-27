@@ -40,7 +40,7 @@ public class Kyo : PlaceholderCharacterModel
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
         ModelDb.Card<StrikeKyo>(),
-        ModelDb.Card<Nanase>(),
+        ModelDb.Card<MigiriUdachi>(),
         ModelDb.Card<HeavyPunch>(),
         ModelDb.Card<LightPunch>(),
         ModelDb.Card<DefendKyo>(),

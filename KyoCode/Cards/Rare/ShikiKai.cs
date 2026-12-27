@@ -44,7 +44,7 @@ public class ShikiKai() : KyoCard(
 
     private bool IsFree =>
         Owner.Creature.HasPower<ComboStarterPower>() ||
-        Relic?.StoredCombo >= 20;
+        Relic?.StoredCombo >= 10;
 
     protected override bool ShouldGlowGoldInternal =>
         IsFree;
