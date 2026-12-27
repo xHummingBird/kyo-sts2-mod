@@ -34,6 +34,8 @@ public abstract class KyoRelicBase : KyoRelic
     protected virtual int StartingCombo => 0;
     
     protected virtual int StartingPowerGauge => 2;
+    
+    private bool _resolveBodyGaAfterAttack;
 
     protected virtual int ComboPerPowerGauge => 5;
 
@@ -101,6 +103,7 @@ public abstract class KyoRelicBase : KyoRelic
         BodyGa = 0;
         ComboPlayedThisTurn = 0;
         ComboPlayedThisCombat = 0;
+        _resolveBodyGaAfterAttack = false;
 
         if (StartingCombo > 0)
             GainCombo(StartingCombo);
@@ -132,7 +135,20 @@ public abstract class KyoRelicBase : KyoRelic
 
         return Task.CompletedTask;
     }
+    
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner != Owner ||
+            cardPlay.Card.Type != CardType.Attack)
+        {
+            return Task.CompletedTask;
+        }
 
+        _resolveBodyGaAfterAttack = BodyGa == 1;
+
+        return Task.CompletedTask;
+    }
+    
     public override Task AfterCombatVictory(CombatRoom room)
     {
         SetCombo(0);
@@ -171,6 +187,7 @@ public abstract class KyoRelicBase : KyoRelic
             return Task.CompletedTask;
 
         ComboPlayedThisTurn = 0;
+        BodyGa = 0;
 
         return Task.CompletedTask;
     }
@@ -187,7 +204,6 @@ public abstract class KyoRelicBase : KyoRelic
         if (side != Owner.Creature.Side)
             return;
         
-
         Creature creature = Owner.Creature;
         
         if (!creature.IsDead &&
@@ -270,6 +286,13 @@ public abstract class KyoRelicBase : KyoRelic
 
         if (card.Type != CardType.Attack)
             return;
+        
+        if (_resolveBodyGaAfterAttack &&
+            card.Type == CardType.Attack)
+        {
+            BodyGa = 0;
+            _resolveBodyGaAfterAttack = false;
+        }
 
         Creature creature = Owner.Creature;
 
