@@ -23,6 +23,8 @@ public class Backstep() : KyoCard(
     [
         new BlockVar(4m, ValueProp.Move)
     ];
+    
+    protected override bool ShouldGlowGoldInternal => HasPlayedFinisherOrFollowUpThisTurn;
 
     private bool HasPlayedFinisherOrFollowUpThisTurn =>
         CombatManager.Instance.History.CardPlaysFinished.Any(

@@ -48,7 +48,7 @@
   "KYO-NANASE.title": "Nanase",
 
   "KYO-HEAVY_PUNCH.title": "Heavy Punch",
-  "KYO-HEAVY_PUNCH.description": "Deal {Damage:diff()} damage.\n5{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
+  "KYO-HEAVY_PUNCH.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage.\n5{comboIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
 
   "KYO-LIGHT_PUNCH.description": "[gold]Starter[/gold]\nDeal {Damage:diff()} damage.",
   "KYO-LIGHT_PUNCH.title": "Light Punch",
@@ -196,7 +196,7 @@
   "KYO-BLOWBACK_ATTACK.description": "[gold]Follow-Up[/gold]\nDeal {Damage:diff()} damage.\n10{comboIcon}: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   
   "KYO-KOTOTSUKI_YO.title": "212 Shiki: Kototsuki-You",
-  "KYO-KOTOTSUKI_YO.description": "Deal {Damage:diff()} damage {HitCount} times.\nApply {BurnPower:diff()} [red]Burn[/red].",
+  "KYO-KOTOTSUKI_YO.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nApply {BurnPower:diff()} [red]Burn[/red].",
   
   "KYO-OROCHINAGI.title": "Ura 108 Shiki: Orochinagi",
   "KYO-OROCHINAGI.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\nTrigger [red]Burn[/red] on ALL enemies.",
@@ -205,7 +205,7 @@
   "KYO-YAMIBARAI.description": "Deal {Damage:diff()} damage.\nIf the enemy has [red]Burn[/red], deal 50% more damage.",
 
   "KYO-OBORO.title": "101 Shiki: Oboro Guruma",
-  "KYO-OBORO.description": "Deal {Damage:diff()} damage {HitCount} times.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  "KYO-OBORO.description": "[gold]Finisher[/gold]\nDeal {Damage:diff()} damage {HitCount} times.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
   
   "KYO-ISSETSU_SEOI_NAGE.title": "Issetsu Seoi Nage",
   "KYO-ISSETSU_SEOI_NAGE.description": "Deal {Damage:diff()} damage.\nApply {WeakPower:diff()} [gold]Weak[/gold] and [gold]Vulnerable[/gold].",

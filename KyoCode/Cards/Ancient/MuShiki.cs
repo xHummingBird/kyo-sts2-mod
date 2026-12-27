@@ -37,6 +37,9 @@ public class MuShiki : KyoCard, IFinisher
         KyoStaticHoverTips.ComboFinisher,
         HoverTipFactory.FromPower<BurnPower>()
     ];
+    
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

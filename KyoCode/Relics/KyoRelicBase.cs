@@ -411,18 +411,13 @@ public abstract class KyoRelicBase : KyoRelic
         {
             if (followUpPower != null)
                 await PowerCmd.Remove(followUpPower);
-
-            if (starterPower == null)
-            {
-                await PowerCmd.Apply<ComboStarterPower>(
+            
+            await PowerCmd.Apply<ComboStarterPower>(
                     choiceContext,
                     creature,
                     1,
                     creature,
-                    card,
-                    true);
-            }
-
+                    card);
             return;
         }
 
@@ -434,18 +429,13 @@ public abstract class KyoRelicBase : KyoRelic
         {
             if (starterPower != null)
                 await PowerCmd.Remove(starterPower);
-
-            if (followUpPower == null)
-            {
-                await PowerCmd.Apply<ComboFollowUpPower>(
+            
+            await PowerCmd.Apply<ComboFollowUpPower>(
                     choiceContext,
                     creature,
                     1,
                     creature,
-                    card,
-                    true);
-            }
-
+                    card);
             return;
         }
 

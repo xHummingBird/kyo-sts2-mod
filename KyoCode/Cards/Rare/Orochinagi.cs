@@ -38,6 +38,9 @@ public class Orochinagi : KyoCard, IFinisher
     [
         new DamageVar(25m, ValueProp.Move)
     ];
+    
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

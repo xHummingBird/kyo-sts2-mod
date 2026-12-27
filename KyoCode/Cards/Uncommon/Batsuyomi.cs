@@ -33,6 +33,9 @@ public class Batsuyomi : KyoCard, IFinisher
         new DamageVar(14m, ValueProp.Move),
         new PowerVar<BurnPower>(2)
     ];
+    
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

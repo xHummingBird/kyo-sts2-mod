@@ -24,7 +24,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Cards.Rare;
 
-public class KototsukiYo : KyoCard
+public class KototsukiYo : KyoCard, IFinisher
 {
     public KototsukiYo() : base(
         0,
@@ -35,6 +35,9 @@ public class KototsukiYo : KyoCard
         CustomResources<PowerGauge>.SetCanonicalCost(this, 3);
     }
 
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
+    
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(8m, ValueProp.Move),
@@ -44,6 +47,7 @@ public class KototsukiYo : KyoCard
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
+        KyoStaticHoverTips.ComboFinisher,
         HoverTipFactory.FromPower<BurnPower>()
     ];
 

@@ -23,7 +23,8 @@ public class MigiriUdachi : KyoCard, IFinisher
     {
         CustomResources<PowerGauge>.SetCanonicalCost(this, 2);
     }
-
+    
+    protected override bool ShouldGlowGoldInternal => KyoEnhancementManager.IsEnhanced(this);
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(12m, ValueProp.Move),

@@ -35,6 +35,9 @@ public class Oniyaki : KyoCard, IFinisher
         new DamageVar(8m, ValueProp.Move),
         new HitCountVar(2)
     ];
+    
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

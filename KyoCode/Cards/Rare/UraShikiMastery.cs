@@ -5,12 +5,12 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 
-namespace Kyo.KyoCode.Cards.Uncommon;
+namespace Kyo.KyoCode.Cards.Rare;
 
 public class UraShikiMastery() : KyoCard(
     1,
     CardType.Power,
-    CardRarity.Uncommon,
+    CardRarity.Rare,
     TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

@@ -20,7 +20,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Kyo.KyoCode.Cards.Uncommon;
 
-public class Oboro : KyoCard
+public class Oboro : KyoCard, IFinisher
 {
     public Oboro() : base(
         1,
@@ -37,6 +37,9 @@ public class Oboro : KyoCard
         new HitCountVar(3),
         new PowerVar<VulnerablePower>(2)
     ];
+    
+    protected override bool ShouldGlowGoldInternal =>
+        KyoEnhancementManager.IsEnhanced(this);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
