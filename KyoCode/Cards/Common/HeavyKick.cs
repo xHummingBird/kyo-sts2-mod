@@ -74,6 +74,7 @@ public class HeavyKick() : KyoCard(
                 AudioHelper.PlayRandomPhrase();
                 relic.BodyGa = 0;
             }
+            else AudioHelper.PlayRandomAttack();
             
             await Task.Delay(150);
 

@@ -1,4 +1,5 @@
 ﻿using BaseLib.Hooks;
+using Godot;
 using Kyo.KyoCode.Mechanics;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -24,16 +25,18 @@ public class ZoningKnowledgePower :
         AbstractModel? spender,
         int amount)
     {
-        if (resource.Owner != Owner.Player)
-            return;
+        GD.Print(
+            $"[ZoningKnowledge] Hook called. " +
+            $"Amount: {amount}, " +
+            $"Owner matches: {resource.Owner == Owner.Player}");
 
-        if (amount <= 0)
+        if (resource.Owner != Owner.Player || amount <= 0)
             return;
 
         int block = Amount * amount;
 
-        if (block <= 0)
-            return;
+        GD.Print(
+            $"[ZoningKnowledge] Granting {block} Block");
 
         Flash();
 
